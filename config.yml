@@ -144,6 +144,7 @@ sources:
     link: '/job/[^/]+/[^/]+-\d+'
     urls: [https://www.poslovi.rs/category/poljoprivreda-i-sumarstvo]
   - id: agroklub
+    dated: true
     name: Agroklub
     country: RS
     type: links
@@ -151,6 +152,7 @@ sources:
     link: '/poljoprivredni-oglasnik/oglas/[^/]+/\d+'
     urls: [https://www.agroklub.rs/poljoprivredni-oglasnik/ponuda-poslova/]
   - id: sljaka
+    dated: true
     name: Sljaka
     country: RS
     type: links

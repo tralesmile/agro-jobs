@@ -127,6 +127,30 @@ def posted_in(s, today, not_after=None):
     return today if re.search(r'\b(denes|danas|juce|vcera)\b', t) else None
 
 
+TOWNS = {
+    'MK': 'Скопје,Битола,Куманово,Прилеп,Тетово,Велес,Штип,Охрид,Гостивар,Струмица,Кавадарци,Кочани,Кичево,Струга,Радовиш,Гевгелија,Дебар,'
+          'Свети Николе,Неготино,Делчево,Виница,Ресен,Пробиштип,Берово,Кратово,Крушево,Валандово,Пехчево,Дојран,Крива Паланка,Демир Капија,'
+          'Македонски Брод,Демир Хисар',
+    'RS': 'Beograd,Novi Sad,Niš,Kragujevac,Subotica,Zrenjanin,Pančevo,Čačak,Kraljevo,Smederevo,Leskovac,Valjevo,Kruševac,Vranje,Šabac,Užice,'
+          'Sombor,Požarevac,Pirot,Zaječar,Kikinda,Jagodina,Vršac,Bor,Prokuplje,Loznica,Ruma,Inđija,Vrbas,Bečej,Aranđelovac,Kula,Temerin,Senta,'
+          'Apatin,Šid,Ub,Arilje,Ivanjica,Novi Pazar,Sremska Mitrovica,Bačka Palanka,Bačka Topola,Stara Pazova,Gornji Milanovac,Bela Crkva',
+}
+
+
+def _towns(c):
+    return [(n, re.compile(r'\b' + latin(n) + r'\b')) for n in TOWNS[c].split(',')]
+
+
+_TOWN = {c: _towns(c) for c in TOWNS}
+
+
+def town_in(s, country):
+    """First known town named in a short text."""
+    t = latin(s)
+    hits = [(m.start(), n) for n, rx in _TOWN.get(country, []) if (m := rx.search(t))]
+    return min(hits)[1] if hits else ''
+
+
 def clean(s, n=None):
     s = re.sub(r'\s+', ' ', s or '').strip(' \t\n-|·,')
     return s if not n or len(s) <= n else s[:n - 1].rstrip() + '…'

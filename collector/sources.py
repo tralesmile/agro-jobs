@@ -2,6 +2,7 @@
 {title, employer, city, url, deadline, posted, text}"""
 import datetime as dt
 import io
+import os
 import re
 from urllib.parse import urljoin, urldefrag, urlsplit, parse_qs
 
@@ -69,7 +70,7 @@ def links(src, web):
     if errs and len(errs) == len(src['urls']):
         raise errs[0]
     ads = list(seen.values())
-    if src.get('classifieds'):
+    if src.get('classifieds') or src.get('dated'):
         today, last = dt.date.today().isoformat(), None
         for a in ads:
             a['posted'] = T.posted_in(a['text'], today, last if src.get('newest_first') else None)
@@ -129,6 +130,7 @@ def html_erabota(html):
 def erabota(src, web):
     seen = {}
     pg = web.page(src['urls'][0])
+    debug = os.getenv('DEBUG_SOURCES')
     try:
         row = pg.locator('tr', has=pg.locator('td', has_text=re.compile(r'^\s*Занимање \(според'))).last
         box = row.locator('input[type=text]').first
@@ -136,12 +138,20 @@ def erabota(src, web):
         for term in src['terms']:
             box.fill(term)
             before = pg.content()
-            go.evaluate('e => e.click()')                 # the button is a picture that other layers can cover
+            go.scroll_into_view_if_needed(timeout=5000)
+            b = go.bounding_box() or {}
+            if b.get('width'):                            # a real mouse click, even if another layer covers the picture
+                pg.mouse.click(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2)
+            else:
+                go.evaluate('e => e.click()')
             for _ in range(20):
                 pg.wait_for_timeout(500)
                 if pg.content() != before:
                     break
             pg.wait_for_timeout(1500)
+            if debug:
+                body = re.sub(r'\s+', ' ', pg.inner_text('body'))
+                print('DEBUG', term, '| box:', box.input_value(), '| button:', b, go.evaluate('e => e.outerHTML')[:300], '|', body[body.find('Резултати'):][:260], flush=True)
             for _ in range(10):                      # result pages
                 for ad in html_erabota(pg.content()):
                     if T.latin(term) in T.latin(ad['title']):     # ignore a list that did not refresh

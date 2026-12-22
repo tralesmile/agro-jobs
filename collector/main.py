@@ -61,7 +61,7 @@ def collect(cfg, web):
                 a['classified'] = True
             if T.is_seeking(a['title']) or not (s.get('all_agri') or T.field_of(blob)):
                 continue
-            a.update(sid=s['id'], sname=s['name'], country=s['country'] or guess_country(a['url']), public=bool(s.get('public_sector')))
+            a.update(card=f'{a["title"]} {a.get("text", "")}'[:600], sid=s['id'], sname=s['name'], country=s['country'] or guess_country(a['url']), public=bool(s.get('public_sector')))
             found.append(a)
             kept += 1
         health.append(dict(id=s['id'], name=s['name'], country=s['country'], status=status, note=note, seen=len(ads), kept=kept,
@@ -89,7 +89,7 @@ def guess_country(s):
 
 def to_job(a, today):
     title = a['title']
-    return dict(id=job_id(a), title=T.no_contacts(title), employer=T.public_employer(a.get('employer')), city=T.no_contacts(a.get('city') or ''),
+    return dict(id=job_id(a), title=T.no_contacts(title), employer=T.public_employer(a.get('employer')), city=T.no_contacts(a.get('city') or T.town_in(a.get('card') or f'{title} {a.get("employer", "")}', a['country'])),
                 country=a['country'], url=a['url'], hint=a.get('hint', ''), source=a['sid'], source_name=a['sname'], also_on=[],
                 field=T.field_of(title) or T.field_of(f'{a.get("employer", "")} {a.get("text", "")}') or 'general', level=T.level_of(title),
                 public=a.get('public', False), fit=None, summary='', deadline=a.get('deadline'), first_seen=today, last_seen=today,
