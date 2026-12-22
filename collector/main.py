@@ -161,6 +161,8 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
                 j[k] = j[k] or (T.public_employer if k == 'employer' else T.no_contacts)(v.get(k) or '')
             if a.get('from_pdf') and v.get('title'):
                 j['title'] = T.no_contacts(T.clean(v['title'], 160))
+            if not j['country'] and v.get('country') in ('MK', 'RS'):
+                j['country'] = v['country']
             j['deadline'] = j['deadline'] or T.any_date(v.get('deadline') or '')
             j.update(field=v['field'] if v.get('field') in gemini.FIELDS else j['field'], level=v['level'] if v.get('level') in gemini.LEVELS else j['level'],
                      fit=max(0, min(100, int(v.get('fit') or 0))), summary=T.no_contacts(T.clean(v.get('summary'), 260)))
@@ -242,10 +244,13 @@ def main():
         return
     soon = (dt.date.today() + dt.timedelta(days=3)).isoformat()
     ids = {j['id'] for j in new}
-    closing = [j for j in opened if j['deadline'] and j['deadline'] <= soon and j['id'] not in ids]
-    problems = [(h['name'], h['note']) for h in health if h['status'] in ('error', 'refused')] + extra
+    only = cfg.get('email_countries') or ['MK', 'RS']
+    mine = lambda j: j['country'] in only
+    closing = [j for j in opened if j['deadline'] and j['deadline'] <= soon and j['id'] not in ids and mine(j)]
+    problems = [(h['name'], h['note']) for h in health if h['status'] in ('error', 'refused') and h['country'] in [*only, '']] + extra
     try:
-        mailer.send(*mailer.build([j for j in new if j['status'] == 'open'], closing, problems, len(opened), os.getenv('SITE_URL', '')))
+        mailer.send(*mailer.build([j for j in new if j['status'] == 'open' and mine(j)], closing, problems, sum(map(mine, opened)),
+                                    os.getenv('SITE_URL', ''), ' and '.join(mailer.FLAG[c] for c in only)))
         print('e-mail sent')
     except Exception as x:
         print(f'::error::The e-mail could not be sent ({type(x).__name__}). Check MAIL_USER and MAIL_APP_PASSWORD.')

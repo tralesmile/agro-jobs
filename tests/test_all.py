@@ -222,3 +222,31 @@ def test_unscored_ads_are_scored_later():
 def test_newest_pdf_issue():
     u = ['https://nsz.gov.rs/live/digitalAssets/16/16743_poslovi_broj_956.pdf', 'https://nsz.gov.rs/f/2026/Poslovi%201227.pdf', 'https://nsz.gov.rs/f/2025/Poslovi,%20broj%201132-1133.pdf']
     assert [S.issue_number(x) for x in u] == [956, 1227, 1132] and max(u, key=S.issue_number) == u[1]
+
+
+def test_mail_goes_to_everyone_and_only_for_macedonia(monkeypatch, tmp_path):
+    import json, sys
+    from collector import main as main_mod
+    sent = []
+
+    class Smtp:
+        def __init__(s, *a, **k): pass
+        def __enter__(s): return s
+        def __exit__(s, *a): pass
+        def login(s, *a): pass
+        def send_message(s, m): sent.append(m)
+    monkeypatch.setattr(mailer.smtplib, 'SMTP_SSL', Smtp)
+    for k, v in dict(MAIL_USER='me@x.mk', MAIL_APP_PASSWORD='p', MAIL_TO='a@x.mk, b@x.mk;c@x.mk').items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.delenv('GEMINI_API_KEY', raising=False)
+    rs = ad('Agronom Srbija', url='https://b.rs/1', emp='Druga Firma', sid='b') | {'country': 'RS'}
+    health = [dict(id='a', name='A', country='MK', status='ok', note=''), dict(id='b', name='SerbianSite', country='RS', status='error', note='HTTP 500')]
+    monkeypatch.setattr(main_mod, 'collect', lambda c, w: ([ad(dl='2099-01-01'), rs | {'deadline': '2099-01-01'}], health))
+    monkeypatch.setattr(main_mod.sources, 'detail', lambda w, u: ('', None, None))
+    monkeypatch.setattr(main_mod, 'DATA', tmp_path / 'jobs.json')
+    monkeypatch.setattr(sys, 'argv', ['x'])
+    main_mod.main()
+    assert [m['To'] for m in sent] == ['a@x.mk', 'b@x.mk', 'c@x.mk']
+    body = sent[0].get_body(('html',)).get_content()
+    assert sent[0]['Subject'] == '1 new agriculture job' and 'Srbija' not in body and 'SerbianSite' not in body and '1 ads are open right now in Macedonia' in body
+    assert len(json.loads((tmp_path / 'jobs.json').read_text())['jobs']) == 2      # the page keeps both countries

@@ -7,6 +7,9 @@ profile: >
   Sciences and Food, Skopje. Speaks Macedonian. Looking for agronomist, adviser,
   quality, research, project and public-sector roles in North Macedonia and Serbia.
 
+# Which countries go into the daily e-mail: [MK], [RS] or [MK, RS]. The web page always shows both.
+email_countries: [MK]
+
 max_detail_pages: 120     # ad pages opened per day
 max_age_days: 60          # ads without a deadline that were placed earlier than this are ignored
 keep_closed_days: 180     # how long closed ads stay on the site

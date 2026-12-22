@@ -18,7 +18,7 @@ including the hidden `.github` folder. (A private repository needs a paid plan f
 | `GEMINI_API_KEY` | Your key from Google AI Studio |
 | `MAIL_USER` | The Gmail address that sends the e-mail |
 | `MAIL_APP_PASSWORD` | A Gmail **app password** (Google Account > Security > 2-Step Verification > App passwords). Not your normal password |
-| `MAIL_TO` | Where the daily e-mail goes. Leave out to use `MAIL_USER` |
+| `MAIL_TO` | Where the daily e-mail goes. For several people, separate addresses with commas: `one@gmail.com, two@gmail.com`. Leave out to use `MAIL_USER` |
 | `ALERT_FEEDS` | Optional. Google Alerts feed addresses, separated by commas (step 5) |
 | `PROFILE` | Optional. A private description of you, used for the match score |
 

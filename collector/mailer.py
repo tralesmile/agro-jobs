@@ -1,6 +1,7 @@
 """The daily e-mail."""
 import datetime as dt
 import os
+import re
 import smtplib
 from email.message import EmailMessage
 from html import escape as e
@@ -24,11 +25,15 @@ def row(j):
             + (f'<br>{e(j["summary"])}' if j.get('summary') else '') + '</td></tr>')
 
 
-def build(new, closing, problems, total_open, site):
+def escape_where(w):
+    return ' in ' + e(w) if w else ''
+
+
+def build(new, closing, problems, total_open, site, where=''):
     order = sorted(new, key=lambda j: (-(j.get('fit') or 0), j['deadline'] or '9'))
     subject = (f'{len(new)} new agriculture job{"s" if len(new) != 1 else ""}' if new else 'No new agriculture jobs today') + (f', {len(closing)} closing soon' if closing else '')
-    h = [f'<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222;max-width:640px"><p>{total_open} ads are open right now.'
-         + (f' <a href="{safe(site)}">See all of them with filters</a>.' if site else '') + '</p>']
+    h = [f'<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#222;max-width:640px"><p>{total_open} ads are open right now{escape_where(where)}.'
+         + (f' <a href="{safe(site)}">See every ad with filters</a>.' if site else '') + '</p>']
     if order:
         h.append('<h2 style="font-size:19px">New today</h2><table width="100%" cellspacing="0">' + ''.join(map(row, order[:40])) + '</table>')
         if len(order) > 40:
@@ -41,12 +46,18 @@ def build(new, closing, problems, total_open, site):
     return subject, text, ''.join(h) + '</div>'
 
 
+def recipients(value):
+    """One or more addresses, separated by commas, semicolons, spaces or new lines."""
+    return list(dict.fromkeys(a for a in re.split(r'[,;\s]+', value or '') if '@' in a))
+
+
 def send(subject, text, html):
     user, pw, to = os.getenv('MAIL_USER'), os.getenv('MAIL_APP_PASSWORD'), os.getenv('MAIL_TO') or os.getenv('MAIL_USER')
-    m = EmailMessage()
-    m['Subject'], m['From'], m['To'] = subject, f'Agro jobs <{user}>', to
-    m.set_content(text)
-    m.add_alternative(html, subtype='html')
     with smtplib.SMTP_SSL(os.getenv('SMTP_HOST') or 'smtp.gmail.com', 465, timeout=60) as s:
         s.login(user, pw)
-        s.send_message(m)
+        for address in recipients(to):                    # one e-mail each, so nobody sees the other addresses
+            m = EmailMessage()
+            m['Subject'], m['From'], m['To'] = subject, f'Agro jobs <{user}>', address
+            m.set_content(text)
+            m.add_alternative(html, subtype='html')
+            s.send_message(m)
