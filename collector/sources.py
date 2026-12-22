@@ -132,9 +132,15 @@ def erabota(src, web):
     pg = web.page(src['urls'][0])
     debug = os.getenv('DEBUG_SOURCES')
     try:
-        row = pg.locator('tr', has=pg.locator('td', has_text=re.compile(r'^\s*Занимање \(според'))).last
-        box = row.locator('input[type=text]').first
-        go = pg.locator('tr', has=pg.locator('a', has_text='Исчисти')).last.locator('a[href^="javascript"]').first
+        # the page also holds a hidden "advanced" tab with the same labels, so look only at what is visible
+        find = lambda js: pg.evaluate_handle("""() => { const seen = e => e.getClientRects().length > 0;
+            const row = (tag, word) => [...document.querySelectorAll(tag)].filter(e => seen(e) && e.textContent.trim().startsWith(word))
+                .sort((x, y) => x.textContent.length - y.textContent.length)[0]?.closest('tr');
+            return %s; }""" % js).as_element()
+        box = find("""[...(row('td', 'Занимање (според')?.querySelectorAll('input') || [])].find(seen)""")
+        go = find("""row('a', 'Исчисти')?.querySelector('a[href^="javascript"]')""")
+        if not box or not go:
+            raise RuntimeError('the search form has changed')
         for term in src['terms']:
             box.fill(term)
             before = pg.content()

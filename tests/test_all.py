@@ -117,7 +117,7 @@ def test_mail_escapes():
 # ---------- a small local website, including a copy of how the e-rabota form behaves
 CARD = '<td><table><tr><td>Занимање:</td><td>{t}</td><td><a href=""></a></td></tr><tr><td>Објавен на:</td><td>09.12.2026</td></tr><tr><td>Валиден до:</td><td>08.03.2027</td></tr><tr><td>Правно лице:</td><td>{e}</td></tr><tr><td>Место:</td><td>Прилеп</td></tr><tr><td>E-mail:</td><td>a@b.mk</td></tr></table></td>'
 ERABOTA = '''<table><tr><td>Центар</td><td><input type="text"></td></tr><tr><td>Занимање (според НКЗ)</td><td><table><tr><td><input type="text" id="z"></td></tr></table></td></tr>
-<tr><td><a href="OglasSearch.aspx">Исчисти</a></td><td><a href="javascript:;" id="go">GO</a></td></tr></table><div id="r"></div><script>
+<tr><td><a href="OglasSearch.aspx">Исчисти</a></td><td><a href="javascript:;" id="go">GO</a></td></tr></table><div style="display:none"><table><tr><td>Занимање (според НКЗ)</td><td><input type="text"></td></tr><tr><td><a href="OglasSearch.aspx">Исчисти</a></td><td><a href="javascript:;">GO</a></td></tr></table></div><div id="r"></div><script>
 const all=[%s];let hit=[],p=0;const r=document.getElementById('r');
 function show(){r.innerHTML=hit.length?'Страна '+(p+1)+' од '+hit.length+' <img alt="Next" width=9 height=9><table><tr>'+hit[p][1]+'</tr></table>':'Нема пронајдени записи.';const n=r.querySelector('img');if(n)n.onclick=()=>{p++;setTimeout(show,300)}}
 document.getElementById('go').onclick=()=>{const q=document.getElementById('z').value;hit=all.filter(x=>x[0].toLowerCase().includes(q));p=0;setTimeout(show,400)}</script>'''
