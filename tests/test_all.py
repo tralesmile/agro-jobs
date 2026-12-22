@@ -250,3 +250,16 @@ def test_mail_goes_to_everyone_and_only_for_macedonia(monkeypatch, tmp_path):
     body = sent[0].get_body(('html',)).get_content()
     assert sent[0]['Subject'] == '1 new agriculture job' and 'Srbija' not in body and 'SerbianSite' not in body and '1 ads are open right now in Macedonia' in body
     assert len(json.loads((tmp_path / 'jobs.json').read_text())['jobs']) == 2      # the page keeps both countries
+
+
+def test_word_ads():
+    import io, zipfile
+    src = {'link': r'/uploads/20\d\d/\d\d/[\d.]*Оглас[^/]*\.docx$', 'title': 'Јавен оглас', 'employer': 'АПРЗ'}
+    page = '<p><a href="/wp-content/uploads/2026/12/2.%D0%9E%D0%B3%D0%BB%D0%B0%D1%81-za-22.docx">Оглас</a> <a href="/wp-content/uploads/2026/12/prijava.docx">Пријава</a></p>'
+    ads = S.html_links(src, 'https://agencija.gov.mk/', page)
+    assert len(ads) == 1 and ads[0]['title'] == 'Јавен оглас, Оглас za 22' and ads[0]['employer'] == 'АПРЗ'
+    assert S.uploaded(ads[0]['url'], '2026-12-22') == '2026-12-22' and S.uploaded('/uploads/2026/01/x', '2026-12-22') == '2026-01-31'
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, 'w') as z:
+        z.writestr('word/document.xml', '<w:document xmlns:w="http://x"><w:p><w:r><w:t>Агро</w:t></w:r><w:r><w:t>ном</w:t></w:r></w:p><w:p><w:r><w:t>Битола</w:t></w:r></w:p></w:document>')
+    assert S.file_text('a.docx', b.getvalue()) == 'Агроном Битола'

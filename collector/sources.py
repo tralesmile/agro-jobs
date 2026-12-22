@@ -4,6 +4,7 @@ import datetime as dt
 import io
 import os
 import re
+import zipfile
 from urllib.parse import urljoin, urldefrag, urlsplit, parse_qs, unquote
 
 from bs4 import BeautifulSoup
@@ -27,7 +28,7 @@ def html_links(src, url, html):
 
     def target(a):
         u = urldefrag(urljoin(url, a['href']))[0]
-        return u if rx.search(u) else None
+        return u if rx.search(unquote(u)) else None
 
     groups = {}
     for a in soup.find_all('a', href=True):
@@ -53,10 +54,34 @@ def html_links(src, url, html):
             continue
         if 'oglasot e zavrsen' in T.latin(body) or 'oglas je istekao' in T.latin(body):
             continue
+        if src.get('title'):                          # files often have no better name than 'Оглас'
+            title = src['title'] + ', ' + T.clean(re.sub(r'^[\d.\s]+|\.\w+$|-', ' ', unquote(u.rsplit('/', 1)[-1])), 80)
         emp = box.find('a', href=re.compile(r'/(company|poslodavac|kompanija|firma)/'))
-        out.append(dict(title=T.clean(title, 160), employer=T.clean(emp.get_text(' ')) if emp else '', url=u,
+        out.append(dict(title=T.clean(title, 160), employer=T.clean(emp.get_text(' ')) if emp else src.get('employer', ''), url=u,
                         deadline=T.deadline_in(body), text=body))
     return out
+
+
+def uploaded(url, today):
+    """WordPress keeps files under /uploads/2026/12/; take the last day of that month, but not later than today."""
+    m = re.search(r'/uploads/(20\d\d)/(\d\d)/', url)
+    if not m or not 1 <= int(m[2]) <= 12:
+        return None
+    y, mo = int(m[1]), int(m[2])
+    end = dt.date(y + mo // 12, mo % 12 + 1, 1) - dt.timedelta(days=1)
+    return min(end.isoformat(), today)
+
+
+def file_text(name, data):
+    """Text of a Word or PDF ad."""
+    if name.endswith('.pdf'):
+        from pypdf import PdfReader
+        return T.clean(' '.join(p.extract_text() or '' for p in PdfReader(io.BytesIO(data)).pages[:15]))
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        if z.getinfo('word/document.xml').file_size > 20_000_000:
+            raise RuntimeError('file is too large')
+        xml = z.read('word/document.xml')
+    return T.clean(' '.join(p.get_text('') for p in BeautifulSoup(xml, 'xml').find_all('p')))
 
 
 def links(src, web):
@@ -73,7 +98,7 @@ def links(src, web):
     if src.get('classifieds') or src.get('dated'):
         today, last = dt.date.today().isoformat(), None
         for a in ads:
-            a['posted'] = T.posted_in(a['text'], today, last if src.get('newest_first') else None)
+            a['posted'] = uploaded(a['url'], today) or T.posted_in(a['text'], today, last if src.get('newest_first') else None)
             last = a['posted'] or last
     return ads
 
@@ -231,6 +256,12 @@ def rss(src, web):
 
 def detail(web, url):
     """(text, deadline, date placed) of one ad page."""
+    name = unquote(urlsplit(url).path).lower()
+    if name.endswith(('.docx', '.pdf')):
+        body = file_text(name, web.get(url, binary=True))
+        if os.getenv('DEBUG_SOURCES'):
+            print('DEBUG FILE', name, body, flush=True)
+        return T.clean(body, 5000), T.deadline_in(body), None
     soup = BeautifulSoup(web.get(url), 'lxml')
     ld = ' '.join(s.get_text() for s in soup.find_all('script', type='application/ld+json'))
     meta = soup.find('meta', property='article:published_time')

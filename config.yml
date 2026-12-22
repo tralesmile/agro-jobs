@@ -77,6 +77,48 @@ sources:
     urls:
       - https://www.pazar3.mk/ads/jobs-business/work/agriculture
       - https://www.pazar3.mk/ads/jobs-business/work/q-agronom
+  - id: aprz
+    name: National Extension Agency (APRZ)
+    country: MK
+    type: links
+    all_agri: true
+    dated: true
+    public_sector: true
+    title: Јавен оглас на АПРЗ
+    employer: Агенција за поттикнување на развојот на земјоделството
+    link: '/uploads/20\d\d/\d\d/[\d.]*Оглас[^/]*\.docx$'
+    urls: ['https://agencija.gov.mk/огласи/']
+  - id: ipard
+    name: IPARD Paying Agency
+    country: MK
+    type: links
+    all_agri: true
+    public_sector: true
+    link: '/Home/OglasiTip/1/\d+'
+    urls: [https://www.ipardpa.gov.mk/mk/Home/Oglasi/1]
+  - id: apliciraj
+    name: Apliciraj.mk
+    country: MK
+    type: links
+    link: 'apliciraj\.mk/oglas/[^/]+/[^/]+'
+    urls:
+      - https://apliciraj.mk/oglasi/kategorija/zemjodelstvo-sumarstvo-i-hortikultura/
+      - https://apliciraj.mk/oglasi/kategorija/prehranbena-industrija/
+      - https://apliciraj.mk/oglasi/kategorija/veterinarstvo/
+      - https://apliciraj.mk/oglasi/kategorija/proizvodstvo/
+      - https://apliciraj.mk/
+  - id: vrskazarabota
+    name: Vrska za rabota
+    country: MK
+    type: links
+    link: 'vrskazarabota\.mk/job/[^/?#]+'
+    urls: [https://vrskazarabota.mk/oglasi, https://vrskazarabota.mk/]
+  - id: mcms
+    name: MCMS (NGO)
+    country: MK
+    type: links
+    link: 'mcms\.mk/mk/vesti-i-javnost/oglasi/\d+-[^/]+'
+    urls: [https://mcms.mk/mk/vesti-i-javnost/oglasi.html]
   - id: javnaadm
     name: Javna Administracija
     country: MK
