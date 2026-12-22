@@ -92,6 +92,15 @@ def deadline_in(s):
     return None
 
 
+def short_deadline(s):
+    """Public calls often say '3 работни дена од објавувањето' instead of a date."""
+    m = re.search(r'(\d{1,2})\s*(?:\([^)]{1,20}\)\s*)?(rabotni|kalendarski)?\s*(den\w*|dan\w*)\s+(?:\w+\s+){0,3}(?:od|po)\s+(?:\w+\s+){0,3}(objavuvanj|objavljivanj)', latin(s))
+    if not m:
+        return ''
+    kind = 'working days' if m[2] == 'rabotni' else 'days'
+    return f'Apply quickly: the deadline is {m[1]} {kind} after the ad was published'
+
+
 def any_date(s):
     m = _DATE.search(s or '')
     if m:

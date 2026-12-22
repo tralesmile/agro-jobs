@@ -130,6 +130,8 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
             try:
                 body, dl, placed = detail(a['url'])
                 a['posted'] = placed or a.get('posted')
+                if not a['deadline']:
+                    a['hint'] = T.short_deadline(body) or a.get('hint', '')
                 a['text'] = body or a.get('text', '')
                 a['deadline'] = a.get('deadline') or dl
             except Exception:

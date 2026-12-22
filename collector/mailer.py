@@ -22,6 +22,7 @@ def row(j):
     fit = f'<b style="color:#1f6b35">{j["fit"]}% match</b> &nbsp; ' if j.get('fit') is not None else ''
     return (f'<tr><td style="padding:12px 0;border-bottom:1px solid #dfe5da"><a href="{safe(j["url"])}" style="font-size:17px;color:#14301d;font-weight:bold">'
             f'{e(j["title"])}</a><br>{e(who)}<br>{fit}Apply by: {day(j["deadline"])} &nbsp; <span style="color:#66705f">{e(j["source_name"])}</span>'
+            + (f'<br><b style="color:#a3134a">{e(j["hint"])}</b>' if j.get('hint', '').startswith('Apply quickly') else '')
             + (f'<br>{e(j["summary"])}' if j.get('summary') else '') + '</td></tr>')
 
 

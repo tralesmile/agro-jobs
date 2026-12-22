@@ -263,3 +263,9 @@ def test_word_ads():
     with zipfile.ZipFile(b, 'w') as z:
         z.writestr('word/document.xml', '<w:document xmlns:w="http://x"><w:p><w:r><w:t>Агро</w:t></w:r><w:r><w:t>ном</w:t></w:r></w:p><w:p><w:r><w:t>Битола</w:t></w:r></w:p></w:document>')
     assert S.file_text('a.docx', b.getvalue()) == 'Агроном Битола'
+
+
+def test_short_deadline():
+    s = T.short_deadline('изнесува 3 работни денови сметано од денот на објавувањето на огласот')
+    assert '3 working days' in s
+    assert T.short_deadline('пробна работа 30 дена') == ''

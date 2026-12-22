@@ -55,7 +55,7 @@ const monday = FROM + ((8 - new Date(FROM).getUTCDay()) % 7) * DAY;
 
 function due(j) {
   if (j.status === 'closed') return 'Closed ' + nice(ms(j.closed_on || j.deadline));
-  if (!j.deadline) return 'No deadline given';
+  if (!j.deadline) return (j.hint || '').startsWith('Apply quickly') ? 'Short deadline, see details' : 'No deadline given';
   const d = Math.round((ms(j.deadline) - today) / DAY);
   return d < 0 ? 'Deadline passed ' + nice(ms(j.deadline)) : d === 0 ? 'Last day today' : d === 1 ? 'Closes tomorrow' : d <= 14 ? `${d} days left, until ${nice(ms(j.deadline))}` : 'Until ' + nice(ms(j.deadline));
 }
@@ -70,7 +70,7 @@ function mark(j, m, title) {
 
 function row(j) {
   const days = j.deadline ? (ms(j.deadline) - today) / DAY : null;
-  const li = el('li', {className: 'job' + (j.status === 'closed' ? ' closed' : days !== null && days <= 3 ? ' soon' : '')});
+  const li = el('li', {className: 'job' + (j.status === 'closed' ? ' closed' : (days !== null && days <= 3) || (j.hint || '').startsWith('Apply quickly') ? ' soon' : '')});
   const h = el('h3', {lang: j.country === 'RS' ? 'sr' : 'mk'}, ext(j.title, j.url));
   if (j.status === 'open' && today - ms(j.first_seen) <= DAY) h.append(el('span', {className: 'new', lang: 'en'}, 'New'));
   const who = el('p', {}, [j.employer, place(j)].filter(Boolean).join(', '));

@@ -261,7 +261,7 @@ def detail(web, url):
         body = file_text(name, web.get(url, binary=True))
         if os.getenv('DEBUG_SOURCES'):
             print('DEBUG FILE', name, body, flush=True)
-        return T.clean(body, 5000), T.deadline_in(body), None
+        return T.clean(body[:4000] + ' ... ' + body[-1500:] if len(body) > 5500 else body), T.deadline_in(body), None
     soup = BeautifulSoup(web.get(url), 'lxml')
     ld = ' '.join(s.get_text() for s in soup.find_all('script', type='application/ld+json'))
     meta = soup.find('meta', property='article:published_time')
@@ -274,4 +274,6 @@ def detail(web, url):
     if not placed:                       # 'Published: Jan 15 2022', 'Објавен: ...'
         w = re.search(r'(published|objaven\w*|objavljen\w*|postavljen\w*|datum)[^0-9a-z]{0,4}(.{0,40}?\b20\d\d)\b', T.latin(body))
         placed = T.posted_in(w[2], dt.date.today().isoformat()) if w else None
-    return T.clean(body, 5000), (m[1] if m else T.deadline_in(body)), placed
+    if len(body) > 5000:                 # the deadline is usually near the end
+        body = body[:3500] + ' ... ' + body[-1500:]
+    return body, (m[1] if m else T.deadline_in(body)), placed
