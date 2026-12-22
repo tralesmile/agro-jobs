@@ -7,7 +7,8 @@ profile: >
   Sciences and Food, Skopje. Speaks Macedonian. Looking for agronomist, adviser,
   quality, research, project and public-sector roles in North Macedonia and Serbia.
 
-max_detail_pages: 60      # ad pages opened per day
+max_detail_pages: 120     # ad pages opened per day
+max_age_days: 60          # ads without a deadline that were placed earlier than this are ignored
 keep_closed_days: 180     # how long closed ads stay on the site
 
 # type: links   = page with links to ads that match "link"
@@ -68,9 +69,8 @@ sources:
     name: Pazar3 agriculture jobs
     country: MK
     type: links
-    all_agri: true
     classifieds: true
-    link: '/(ad|oglas)/.+/\d+'
+    link: '/ad/jobs-business/work/.*hiring-for-a-job/.+/\d+'
     urls:
       - https://www.pazar3.mk/ads/jobs-business/work/agriculture
       - https://www.pazar3.mk/ads/jobs-business/work/q-agronom
@@ -96,12 +96,6 @@ sources:
     link: 'eeas\.europa\.eu/.+'
     must: 'vacanc|assistant|expert|adviser|оглас'
     urls: [https://www.eeas.europa.eu/delegations/north-macedonia_mk]
-  - id: undp_mk
-    name: UN jobs, Skopje
-    country: MK
-    type: links
-    link: 'undpjobs\.net/(job|vacan|detail)[^?#]*'
-    urls: [https://undpjobs.net/location/Macedonia/Skopje]
   - id: zemjodelie
     name: Zemjodelie.mk
     country: MK
@@ -143,13 +137,6 @@ sources:
       - https://poslovi.infostud.com/oglasi-za-posao-veterinar
       - https://poslovi.infostud.com/oglasi-za-posao-prehrambeni-tehnolog
       - https://poslovi.infostud.com/poslodavac/Delta-Agrar/6765
-  - id: halo
-    name: Halo Oglasi
-    country: RS
-    type: links
-    all_agri: true
-    link: '/posao/[^/]+/[^/]+/\d{8,}'
-    urls: [https://www.halooglasi.com/posao/ponuda-poslova-poljoprivreda-veterina]
   - id: poslovirs
     name: Poslovi.rs
     country: RS
@@ -168,21 +155,16 @@ sources:
     country: RS
     type: links
     all_agri: true
-    link: 'sljaka\.com/posao/[^/?#]+'
+    link: 'sljaka\.com/poslovi/[^/?#]+'
     urls: [https://sljaka.com/kategorija-posla/poljoprivreda/, https://sljaka.com/zanimanje/agronom/]
   - id: oglasiposao
     name: Oglasi Posao
     country: RS
     type: links
-    all_agri: true
+    classifieds: true
+    newest_first: true
     link: 'oglasiposao\.in\.rs/posao/[^/?#]+'
     urls: [https://oglasiposao.in.rs/kategorija-posla/poljoprivreda/]
-  - id: goglasi
-    name: Goglasi (searches many small sites)
-    country: RS
-    type: links
-    link: 'goglasi\.com/(oglas|ad|posao/(?!search))[^?#]+'
-    urls: ['https://www.goglasi.com/posao/search?q=poljoprivredni&categoryId=198', 'https://www.goglasi.com/posao/search?q=agronom&categoryId=198']
   - id: agromarket
     name: Agromarket careers
     country: RS
@@ -190,15 +172,6 @@ sources:
     all_agri: true
     link: 'karijera\.agromarket\.rs/jobs/(?!postani)[^?#]+'
     urls: [https://karijera.agromarket.rs/]
-  - id: minpolj
-    name: Ministry of Agriculture (RS)
-    country: RS
-    type: links
-    all_agri: true
-    public_sector: true
-    must: 'конкурс за попуњавање|konkurs za popunjavanje|радн\w+ мест'
-    link: 'minpolj\.gov\.rs/.+'
-    urls: [https://minpolj.gov.rs/]
 
 # Sites that a program may not or cannot read. The page shows them as buttons,
 # and their own email alerts are picked up from your inbox (see README, step 5).
@@ -212,3 +185,6 @@ by_hand:
   - {name: Reklama5, country: MK, url: 'https://reklama5.mk/'}
   - {name: KupujemProdajem, country: RS, url: 'https://www.kupujemprodajem.com/poslovi/poljoprivreda/grupa/2546/2558/1'}
   - {name: Jooble, country: RS, url: 'https://rs.jooble.org/posao-agronom'}
+  - {name: Halo Oglasi, country: RS, url: 'https://www.halooglasi.com/posao/ponuda-poslova-poljoprivreda-veterina'}
+  - {name: Ministry of Agriculture, country: RS, url: 'https://minpolj.gov.rs/'}
+  - {name: UN jobs, country: MK, url: 'https://undpjobs.net/location/Macedonia/Skopje'}

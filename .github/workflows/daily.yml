@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: '23 4 * * *'        # 04:23 UTC = 05:23 in Skopje and Belgrade in winter, 06:23 in summer
   workflow_dispatch:            # the "Run workflow" button
+    inputs:
+      only: { description: 'Only these source ids, comma-separated (for testing, sends no e-mail)', required: false, default: '' }
   push:
     branches: [main]
     paths: ['site/**', '!site/data/**']
@@ -47,8 +49,9 @@ jobs:
           MAIL_TO: ${{ secrets.MAIL_TO }}
           ALERT_FEEDS: ${{ secrets.ALERT_FEEDS }}
           PROFILE: ${{ secrets.PROFILE }}
+          ONLY: ${{ inputs.only }}
           SITE_URL: ${{ steps.pages.outputs.base_url }}
-        run: python -m collector.main
+        run: python -m collector.main ${ONLY:+--no-email --only "$ONLY"}
       - name: Save today's data
         if: github.event_name != 'push'
         run: |

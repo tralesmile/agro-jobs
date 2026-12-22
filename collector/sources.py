@@ -1,5 +1,6 @@
 """One reader per kind of source. Every reader returns a list of raw ads:
 {title, employer, city, url, deadline, posted, text}"""
+import datetime as dt
 import io
 import re
 from urllib.parse import urljoin, urldefrag, urlsplit, parse_qs
@@ -17,6 +18,8 @@ def read(src, web):
 
 def html_links(src, url, html):
     soup = BeautifulSoup(html, 'lxml')
+    if soup.base and soup.base.get('href'):
+        url = urljoin(url, soup.base['href'])
     for t in soup(['script', 'style', 'noscript', 'nav', 'footer']):
         t.decompose()
     rx, must = re.compile(src['link'], re.I), re.compile(src['must'], re.I) if src.get('must') else None
@@ -65,7 +68,13 @@ def links(src, web):
             errs.append(e)
     if errs and len(errs) == len(src['urls']):
         raise errs[0]
-    return list(seen.values())
+    ads = list(seen.values())
+    if src.get('classifieds'):
+        today, last = dt.date.today().isoformat(), None
+        for a in ads:
+            a['posted'] = T.posted_in(a['text'], today, last if src.get('newest_first') else None)
+            last = a['posted'] or last
+    return ads
 
 
 def html_cards(url, html):
@@ -123,10 +132,11 @@ def erabota(src, web):
     try:
         row = pg.locator('tr', has=pg.locator('td', has_text=re.compile(r'^\s*Занимање \(според'))).last
         box = row.locator('input[type=text]').first
+        go = pg.locator('tr', has=pg.locator('a', has_text='Исчисти')).last.locator('a[href^="javascript"]').first
         for term in src['terms']:
             box.fill(term)
             before = pg.content()
-            pg.locator('a[href="javascript:;"]:visible').last.click()
+            go.evaluate('e => e.click()')                 # the button is a picture that other layers can cover
             for _ in range(20):
                 pg.wait_for_timeout(500)
                 if pg.content() != before:
@@ -139,7 +149,7 @@ def erabota(src, web):
                 m = re.search(r'Страна (\d+) од (\d+)', pg.inner_text('body'))
                 if not m or m[1] == m[2]:
                     break
-                pg.locator('img[alt="Next"]:visible').first.click()
+                pg.locator('img[alt="Next"]').first.evaluate('e => e.click()')
                 pg.wait_for_timeout(2500)
     finally:
         pg.close()
@@ -190,11 +200,17 @@ def rss(src, web):
 
 
 def detail(web, url):
-    """Text of one ad page, plus the deadline when the page states it."""
+    """(text, deadline, date placed) of one ad page."""
     soup = BeautifulSoup(web.get(url), 'lxml')
     ld = ' '.join(s.get_text() for s in soup.find_all('script', type='application/ld+json'))
+    meta = soup.find('meta', property='article:published_time')
+    p = re.search(r'"datePosted"\s*:\s*"(20\d\d-\d\d-\d\d)', ld) or re.match(r'(20\d\d-\d\d-\d\d)', meta.get('content', '') if meta else '')
     m = re.search(r'"validThrough"\s*:\s*"(20\d\d-\d\d-\d\d)', ld)
     for t in soup(['script', 'style', 'nav', 'header', 'footer', 'noscript', 'form']):
         t.decompose()
     body = T.clean((soup.find('main') or soup.find('article') or soup.body or soup).get_text(' '))
-    return T.clean(body, 5000), (m[1] if m else T.deadline_in(body))
+    placed = p[1] if p else None
+    if not placed:                       # 'Published: Jan 15 2022', 'Објавен: ...'
+        w = re.search(r'(published|objaven\w*|objavljen\w*|postavljen\w*|datum)[^0-9a-z]{0,4}(.{0,40}?\b20\d\d)\b', T.latin(body))
+        placed = T.posted_in(w[2], dt.date.today().isoformat()) if w else None
+    return T.clean(body, 5000), (m[1] if m else T.deadline_in(body)), placed

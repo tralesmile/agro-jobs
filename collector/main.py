@@ -55,6 +55,10 @@ def collect(cfg, web):
         kept = 0
         for a in ads:
             blob = f'{a["title"]} {a.get("employer", "")} {a.get("text", "")}'
+            if s.get('classifieds'):                   # people write anything here, so only the title counts
+                if T.is_offer(a['title']) or not T.field_of(a['title']):
+                    continue
+                a['classified'] = True
             if T.is_seeking(a['title']) or not (s.get('all_agri') or T.field_of(blob)):
                 continue
             a.update(sid=s['id'], sname=s['name'], country=s['country'] or guess_country(a['url']), public=bool(s.get('public_sector')))
@@ -98,6 +102,8 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
     jobs = {j['id']: j for j in old['jobs']}
     skip = dict(old.get('skipped', {}))               # ads already judged as not relevant
     fresh, touched = [], set()
+    oldest = (dt.date.fromisoformat(today) - dt.timedelta(days=cfg.get('max_age_days', 60))).isoformat()
+    too_old = lambda a: not a.get('deadline') and bool(a.get('posted')) and a['posted'] < oldest
     for a in found:
         i = job_id(a)
         if i in touched or i in skip:
@@ -108,17 +114,24 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
             j.update(last_seen=today, misses=0)
             if a.get('deadline'):
                 j['deadline'] = a['deadline']
+        elif too_old(a):
+            skip[i] = today
         elif not (a.get('deadline') and a['deadline'] < today):
             fresh.append(a)
 
     if detail:
         for a in [x for x in fresh if len(x.get('text', '')) < 1500 and x['sid'] not in ('erabota', 'nsz', 'nsz_pdf', 'linkedin', 'facebook', 'reklama5', 'kp', 'jooble')][:cfg.get('max_detail_pages', 60)]:
             try:
-                body, dl = detail(a['url'])
+                body, dl, placed = detail(a['url'])
+                a['posted'] = placed or a.get('posted')
                 a['text'] = body or a.get('text', '')
                 a['deadline'] = a.get('deadline') or dl
             except Exception:
                 pass
+        for a in [x for x in fresh if too_old(x)]:
+            skip[job_id(a)] = today
+        # a classified ad without any date cannot be trusted to be current
+        fresh = [a for a in fresh if not too_old(a) and not (a.get('classified') and not a.get('posted') and not a.get('deadline'))]
     verdicts = sort(fresh) if sort and fresh else {}
 
     index = {k: j for j in jobs.values() if j['status'] == 'open' and (k := same_job(j))}
@@ -142,6 +155,8 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
             skip[j['id']] = today
             continue
         k = same_job(j)
+        if a.get('classified') and any(x['source'] == j['source'] and T.latin(x['title']) == T.latin(j['title']) and x['city'] == j['city'] for x in new):
+            continue                                   # the same classified ad placed twice
         if k and k in index and index[k]['source'] != j['source']:
             twin = index[k]
             if all(x['url'] != j['url'] for x in twin['also_on']):

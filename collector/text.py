@@ -26,7 +26,7 @@ FIELDS = [
     ('food', r'prehran|prehramb|enolog|vinar|mlekar|mljekar|mlecn|klanic|mesna indust|haccp|bezbednost\w* na hran|bezbednost\w* hran|food (safety|tech)|konditor|bezalkoholn|silos'),
     ('forestry', r'sumar|forestry|forester'),
     ('machinery', r'traktorist|traktor|kombajn|zemjodelsk\w* mehaniz|poljoprivredn\w* mehaniz'),
-    ('general', r'zemjodel|poljopriv|\bagrar|\bagro|agricultur|ruralen razvoj|ruraln|rural develop|ipard|farming'),
+    ('general', r'\bberb|\bberac|\bbranje\b|malin[aeu]\b|kupin|jagod|jabuk|jabolk|cresn|visnj|visna|krompir|\bbilja\b|lozj|zemjodel|poljopriv|\bagrar|\bagro|agricultur|ruralen razvoj|ruraln|rural develop|ipard|farming'),
 ]
 _FIELDS = [(f, re.compile(p)) for f, p in FIELDS]
 _DEGREE = re.compile(r'inzenj?er|agronom|agronomist|veterinar\b|tehnolog\b|enolog|sovetnik|savetnik|strucen|strucni|sorabotnik|saradnik|menadz|manager'
@@ -37,11 +37,20 @@ _SEEKING = re.compile(r'\b(baram|barame|se bara) rabota\b|\btraz(im|imo) posao|p
 
 def field_of(s):
     # ministries carry "forestry" in their name, which says nothing about the job
-    t = re.sub(r'sumarstv\w* i vod\w+', 'agro', latin(s))
+    t = re.sub(r'prehra(mb|nb)en\w* (robe|stoki)|opsh?ta medicina', ' ', latin(s))
+    t = re.sub(r'sumarstv\w* i vod\w+', 'agro', t)
     for name, rx in _FIELDS:
         if rx.search(t):
             return name
     return None
+
+
+_SERVICE = re.compile(r'\b(vrsam|vrsime|se vrsi|prodavam|se prodava\w*|prodajem|sreduvanje|ureduvanje na|izdavam|pod naem|prekalemuvanje|vrsim)\b')
+
+
+def is_offer(title):
+    """Classified ads that sell something or offer a service."""
+    return bool(_SERVICE.search(latin(title)))
 
 
 def level_of(title):
@@ -89,6 +98,33 @@ def any_date(s):
         return _mk(m[3], m[2], m[1])
     m = _ISO.search(s or '')
     return _mk(*m.groups()) if m else None
+
+
+_MONTHS = ['jan', 'feb', 'mar', 'apr', 'ma[jy]', 'j[uv]n', 'j[uv]l', 'avg|aug', 'sep', 'o[kc]t', 'no[ev]', 'de[kc]']
+_WORD = re.compile(r'\b(?:(\d{1,2})\.? ?(%s)\w*|(%s)\w* (\d{1,2}))\b[.,]?(?: (20\d\d)\b)?' % (('|'.join(_MONTHS),) * 2))
+
+
+def posted_in(s, today, not_after=None):
+    """When an ad was placed: '15 јан. 2022', 'Jan 15 03:16', 'пред 2 дена', 'pre 6 meseci'. Dates with a year win.
+    Without a year the latest possible one is taken, so the result is never older than the truth."""
+    now, t = dt.date.fromisoformat(today), latin(s)
+    found = []
+    for m in _WORD.finditer(t):
+        d, name, y = int(m[1] or m[4]), m[2] or m[3], m[5]
+        month = next(i for i, p in enumerate(_MONTHS, 1) if re.fullmatch(p, name))
+        top = dt.date.fromisoformat(not_after) if not_after else now
+        iso = _mk(y or top.year, month, d)
+        if iso and not y and iso > top.isoformat():
+            iso = _mk(top.year - 1, month, d)
+        if iso and iso <= today:
+            found.append((bool(y), iso))
+    if found:
+        return max(found, key=lambda f: f[0])[1]
+    m = re.search(r'\b(?:pred|pre) (\d+) (dana?|den\w*|nedel\w*|mesec\w*|godin\w*|cas\w*|sat\w*|min\w*)', t)
+    if m:
+        unit = {'d': 1, 'n': 7, 'g': 365}.get(m[2][0], 30 if m[2].startswith('mes') else 0)
+        return (now - dt.timedelta(days=int(m[1]) * unit)).isoformat()
+    return today if re.search(r'\b(denes|danas|juce|vcera)\b', t) else None
 
 
 def clean(s, n=None):

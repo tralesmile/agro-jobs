@@ -193,3 +193,20 @@ def test_gemini_call(monkeypatch):
 def test_pdf_pieces():
     w = S.pdf_windows('Медицина\n\nЛекар опште праксе, Ниш\n\nПољопривреда\n\nЗИ ФАРМ ДОО\n\nДипломирани инжењер пољопривреде, рок 30.12.2026.\n\nТрговина\n\nПродавац')
     assert any('инжењер пољопривреде' in x for x in w) and not any('Лекар опште' in x and 'инжењер' in x for x in w)
+
+
+def test_when_an_ad_was_placed():
+    t = '2026-12-22'
+    assert T.posted_in('Published: Jan 15 2022 03:16 | Jan 15 03:16', t) == '2022-01-15'
+    assert T.posted_in('07 јан. 16:45 Земјоделство', t) == '2026-01-07'
+    assert T.posted_in('24 дек', t) == '2025-12-24' and T.posted_in('21 јуна', t) == '2026-06-21'
+    assert T.posted_in('15 дец', t, '2026-06-21') == '2025-12-15'
+    assert T.posted_in('pre 6 meseci', t) < '2026-07-01' and T.posted_in('danas', t) == t and T.posted_in('Малина', t) is None
+
+
+def test_old_and_undated_classifieds_are_dropped():
+    c = lambda n, **k: ad(url=f'https://a.mk/{n}', title=f'Агроном {n}', dl=None, classified=True, **k)
+    pages = {'https://a.mk/1': ('t', None, '2022-01-15'), 'https://a.mk/2': ('t', None, '2026-12-20'), 'https://a.mk/3': ('t', None, None)}
+    jobs, new, skip = M.update({'jobs': []}, [c(1), c(2), c(3), c(4, posted='2026-02-01')], OK, '2026-12-22', None, lambda u: pages[u])
+    assert [j['title'] for j in new] == ['Агроном 2'] and len(skip) == 2
+    assert T.is_offer('Vrsam sreduvanje na dvor') and T.is_offer('Prodavam traktor') and not T.is_offer('Se bara agronom')
