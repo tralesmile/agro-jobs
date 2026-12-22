@@ -18,6 +18,7 @@ ALERTS = [
     ('facebookmail.com', 'facebook', 'Facebook groups', r'facebook\.com/groups/([\w.]+)/(?:permalink|posts)/(\d+)', 'https://www.facebook.com/groups/{0}/posts/{1}'),
     ('reklama5.mk', 'reklama5', 'Reklama5', r'reklama5\.mk/AdDetails[^\s"\'<>]*?[?&]ad=(\d+)', 'https://reklama5.mk/AdDetails?ad={0}'),
     ('kupujemprodajem.com', 'kp', 'KupujemProdajem', r'kupujemprodajem\.com/([\w/-]+/oglas/\d+)', 'https://www.kupujemprodajem.com/{0}'),
+    ('halooglasi.com', 'halo', 'Halo Oglasi', r'halooglasi\.com/(posao/[\w/-]+/\d{8,})', 'https://www.halooglasi.com/{0}'),
     ('infostud.com', 'infostud_mail', 'Infostud alert', r'poslovi\.infostud\.com/(posao/[^\s"\'<>?&]+/\d+)', 'https://poslovi.infostud.com/{0}'),
     ('jooble.org', 'jooble', 'Jooble alert', r'((?:rs|mk)\.jooble\.org/jdp/-?\d+)', 'https://{0}'),
 ]

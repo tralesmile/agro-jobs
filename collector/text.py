@@ -23,7 +23,7 @@ FIELDS = [
               r'|vocar|ovost|povrt|gradinar|lozar|vinograd|plasten|staklenic|oranzer|rasad|sadnic|semenar|semensk'
               r'|\bsemen[ae]?\b|hortikult|bastovan|cvecar|cvekj|cvekar|pcelar|navodnuv|navodnjav|irrigation|crop|agronomist|horticult'),
     ('livestock', r'stocar|zivinar|zivotinj|dobitok|krav[aeiu]\b|muznih|svinj|\bfarm(a|e|i|u|er|ata|ama|ski|sko|ske|ska)?\b|ribarst|livestock'),
-    ('food', r'prehran|prehramb|enolog|vinar|mlekar|mljekar|mlecn|klanic|mesna indust|haccp|bezbednost\w* na hran|bezbednost\w* hran|food (safety|tech)|konditor|bezalkoholn|silos'),
+    ('food', r'prehran|prehramb|enolog|\bvinar|mlekar|mljekar|mlecn|klanic|mesna indust|haccp|bezbednost\w* na hran|bezbednost\w* hran|food (safety|tech)|konditor|bezalkoholn|silos'),
     ('forestry', r'sumar|forestry|forester'),
     ('machinery', r'traktorist|traktor|kombajn|zemjodelsk\w* mehaniz|poljoprivredn\w* mehaniz'),
     ('general', r'\bberb|\bberac|\bbranje\b|malin[aeu]\b|kupin|jagod|jabuk|jabolk|cresn|visnj|visna|krompir|\bbilja\b|lozj|zemjodel|poljopriv|\bagrar|\bagro|agricultur|ruralen razvoj|ruraln|rural develop|ipard|farming'),

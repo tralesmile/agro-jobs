@@ -13,7 +13,7 @@ from collector.web import Refused, Web
     ('Инженер-агроном', 'crops'), ('Дипломирани инжењер пољопривреде за ратарство', 'crops'), ('Stručnjak za zaštitu bilja', 'crops'),
     ('Радник на фарми музних крава', 'livestock'), ('Ветеринар', 'vet'), ('Инженер технолог за прехранбени производи', 'food'),
     ('Шумарски инженер', 'forestry'), ('Министерство за земјоделство, шумарство и водостопанство', 'general'),
-    ('Фармацевт', None), ('Pharmaceutical sales, farmaceutska kuća', None), ('Програмер', None), ('Семеен лекар', None), ('Возач', None)])
+    ('Фармацевт', None), ('Pharmaceutical sales, farmaceutska kuća', None), ('Програмер', None), ('Семеен лекар', None), ('Возач', None), ('Новинар', None), ('Винар', 'food')])
 def test_field(s, f):
     assert T.field_of(s) == f
 

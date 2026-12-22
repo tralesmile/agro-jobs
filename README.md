@@ -28,12 +28,12 @@ can open the whole mailbox.
 **4. First run.** Actions > Daily job search > Run workflow. After that it runs every day at 04:23 UTC
 (05:23 in winter, 06:23 in summer). GitHub can start it a little late.
 
-**5. LinkedIn, Facebook, Reklama5 and the rest of the web.** These do not allow programs to read them,
+**5. LinkedIn, Facebook, Reklama5, Halo Oglasi and the rest of the web.** These do not allow programs to read them,
 so the project reads the alerts they send you. Send all of them to the `MAIL_USER` mailbox:
 
 - **LinkedIn:** search "agronomist" in North Macedonia and "agronom" in Serbia, switch on the daily job alert.
 - **Facebook:** join the groups you want, set notifications to all posts and switch on e-mail notifications for groups.
-- **Reklama5, KupujemProdajem, Infostud, Jooble:** save a search and switch on e-mail alerts, where the site offers them.
+- **Reklama5, Halo Oglasi, KupujemProdajem, Infostud, Jooble:** save a search and switch on e-mail alerts, where the site offers them.
 - **Google Alerts** (google.com/alerts): create alerts such as `"потребен агроном"`, `"оглас" "земјоделски инженер"`,
   `"potreban agronom"`, `"konkurs" "inženjer poljoprivrede"`. Choose *Deliver to: RSS feed*, copy the feed
   addresses into the `ALERT_FEEDS` secret. This covers sites nobody has listed yet.
@@ -43,7 +43,8 @@ so the project reads the alerts they send you. Send all of them to the `MAIL_USE
 - **The page is public.** Search engines are asked to skip it, but anyone with the address can open it.
   Phone numbers and e-mails are removed from ads. Your Saved, Applied and Hidden marks stay in your own browser.
 - **Free Gemini tier:** Google may use what is sent to it. The project sends the text of job ads and the profile, never your CV.
-  Without a Gemini key everything still works, sorted by keywords, but without match scores and without the NSZ weekly PDF.
+  To test one site, use Run workflow and type its id (for example `nsz`).
+- Without a Gemini key everything still works, sorted by keywords, but without match scores and without the NSZ weekly PDF.
 - **Add or remove a site** in `config.yml`.
 - **When a site changes** its design, "Where the ads come from" on the page shows a problem or zero ads, and the e-mail reports errors.
 - The project obeys each site's robots.txt, waits 2 seconds between requests, and stops where a site refuses it.
