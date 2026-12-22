@@ -4,7 +4,7 @@ import datetime as dt
 import io
 import os
 import re
-from urllib.parse import urljoin, urldefrag, urlsplit, parse_qs
+from urllib.parse import urljoin, urldefrag, urlsplit, parse_qs, unquote
 
 from bs4 import BeautifulSoup
 
@@ -190,6 +190,13 @@ def pdf_windows(txt, size=700):
     return out
 
 
+def issue_number(url):
+    """'Poslovi%201227.pdf' -> 1227, but also '16743_poslovi_broj_956.pdf' -> 956 (the first number is a file id)."""
+    name = unquote(url.rsplit('/', 1)[-1]).lower()
+    n = re.findall(r'\d+', name.split('poslovi', 1)[-1])
+    return int(n[0]) if n else 0
+
+
 def pdf(src, web):
     from pypdf import PdfReader
     html = web.get(src['urls'][0])
@@ -197,7 +204,7 @@ def pdf(src, web):
     hrefs = [urljoin(src['urls'][0], a['href']) for a in BeautifulSoup(html, 'lxml').find_all('a', href=True) if rx.search(a['href'])]
     if not hrefs:
         return []
-    num = lambda u: max([int(n) for n in re.findall(r'\d+', u.rsplit('/', 1)[-1].replace('%20', ' '))] or [0])
+    num = issue_number
     url = max(hrefs, key=num)
     txt = '\n'.join(p.extract_text() or '' for p in PdfReader(io.BytesIO(web.get(url, binary=True))).pages)
     return [dict(title=T.clean(w, 90), employer='', url=url, deadline=None, text=w, from_pdf=True, issue=num(url)) for w in pdf_windows(txt)][:60]

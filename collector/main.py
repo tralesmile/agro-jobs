@@ -96,6 +96,10 @@ def to_job(a, today):
                 misses=0, status='open', closed_on=None)
 
 
+def wanted(v):
+    return bool(v.get('is_job') and v.get('agri')) and v.get('country') != 'OTHER'
+
+
 def update(old, found, health, today, sort=None, detail=None, cfg=None):
     """Pure bookkeeping, so it can be tested without the internet. Returns (jobs, new)."""
     cfg = cfg or {}
@@ -122,7 +126,7 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
             fresh.append(a)
 
     if detail:
-        for a in [x for x in fresh if len(x.get('text', '')) < 1500 and x['sid'] not in ('erabota', 'nsz', 'nsz_pdf', 'linkedin', 'facebook', 'reklama5', 'kp', 'jooble')][:cfg.get('max_detail_pages', 60)]:
+        for a in [x for x in fresh + [a for _, a in unscored] if len(x.get('text', '')) < 1500 and x['sid'] not in ('erabota', 'nsz', 'nsz_pdf', 'linkedin', 'facebook', 'reklama5', 'kp', 'jooble')][:cfg.get('max_detail_pages', 60)]:
             try:
                 body, dl, placed = detail(a['url'])
                 a['posted'] = placed or a.get('posted')
@@ -138,7 +142,7 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
 
     for n, v in (sort([a for _, a in unscored]) if sort and unscored else {}).items():
         j = unscored[n][0]
-        if v.get('is_job') and v.get('agri'):
+        if wanted(v):
             j.update(field=v['field'] if v.get('field') in gemini.FIELDS else j['field'], level=v['level'] if v.get('level') in gemini.LEVELS else j['level'],
                      fit=max(0, min(100, int(v.get('fit') or 0))), summary=T.no_contacts(T.clean(v.get('summary'), 260)))
         else:
@@ -150,7 +154,7 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
     for n, a in enumerate(fresh):
         j, v = to_job(a, today), verdicts.get(n)
         if v:
-            if not (v.get('is_job') and v.get('agri')):
+            if not wanted(v):
                 skip[j['id']] = today
                 continue
             for k in ('employer', 'city'):

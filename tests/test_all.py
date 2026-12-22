@@ -217,3 +217,8 @@ def test_unscored_ads_are_scored_later():
     v = {0: dict(is_job=True, agri=True, field='crops', level='degree', fit=90, summary='x')}
     jobs, new, _ = M.update({'jobs': jobs}, [ad()], OK, '2026-12-23', lambda ads: v)
     assert not new and jobs[0]['fit'] == 90
+
+
+def test_newest_pdf_issue():
+    u = ['https://nsz.gov.rs/live/digitalAssets/16/16743_poslovi_broj_956.pdf', 'https://nsz.gov.rs/f/2026/Poslovi%201227.pdf', 'https://nsz.gov.rs/f/2025/Poslovi,%20broj%201132-1133.pdf']
+    assert [S.issue_number(x) for x in u] == [956, 1227, 1132] and max(u, key=S.issue_number) == u[1]
