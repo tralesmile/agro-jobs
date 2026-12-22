@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T12:38+00:00",
+ "updated": "2026-12-22T12:44+00:00",
  "jobs": [
   {
    "id": "f736e2fea8ed",
@@ -232,6 +232,29 @@
    "closed_on": null
   },
   {
+   "id": "a0650bee9c8f",
+   "title": "Млекара Маврово вработува општи работници",
+   "employer": "Млекара Маврово",
+   "city": "Гостивар",
+   "country": "MK",
+   "url": "https://vrskazarabota.mk/job/mlekara-mavrovo-vrabotuva-opshti-rabotniczi/",
+   "hint": "",
+   "source": "vrskazarabota",
+   "source_name": "Vrska za rabota",
+   "also_on": [],
+   "field": "food",
+   "level": "manual",
+   "public": false,
+   "fit": 20,
+   "summary": "General workers needed for dairy production expansion with regular salary, paid contributions, and organized transport.",
+   "deadline": "2026-12-26",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22",
+   "misses": 0,
+   "status": "open",
+   "closed_on": null
+  },
+  {
    "id": "83bd812208f3",
    "title": "Агроном",
    "employer": "Плант-микс ДООЕЛ увоз-извоз",
@@ -271,6 +294,29 @@
    "fit": 55,
    "summary": "Food technology engineer needed for food products trading and services.",
    "deadline": "2027-01-05",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22",
+   "misses": 0,
+   "status": "open",
+   "closed_on": null
+  },
+  {
+   "id": "bffa294115dc",
+   "title": "Оператор на машина за пакување јајца",
+   "employer": "Фреш Фарм",
+   "city": "Скопје",
+   "country": "MK",
+   "url": "https://apliciraj.mk/oglas/fresh-farm/operator-na-mashina-za-pakuvane-jajtsa/",
+   "hint": "",
+   "source": "apliciraj",
+   "source_name": "Apliciraj.mk",
+   "also_on": [],
+   "field": "food",
+   "level": "technical",
+   "public": false,
+   "fit": 30,
+   "summary": "Operate egg packing machine, control quality and classification, ensure proper labeling and packaging. Secondary education required.",
+   "deadline": "2027-01-06",
    "first_seen": "2026-12-22",
    "last_seen": "2026-12-22",
    "misses": 0,
@@ -692,6 +738,29 @@
    "closed_on": null
   },
   {
+   "id": "a564ef2f8e5d",
+   "title": "Јавен оглас на АПРЗ, Оглас за 22 лица 2027",
+   "employer": "Агенција за поттикнување на развојот на земјоделството",
+   "city": "Битола",
+   "country": "MK",
+   "url": "https://agencija.gov.mk/wp-content/uploads/2026/12/2.Оглас-за-22-лица-2027.docx",
+   "hint": "",
+   "source": "aprz",
+   "source_name": "National Extension Agency (APRZ)",
+   "also_on": [],
+   "field": "general",
+   "level": "degree",
+   "public": true,
+   "fit": 75,
+   "summary": "Public sector job for a Head of Department for administrative and legal affairs in Bitola until December 31, 2027.",
+   "deadline": null,
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22",
+   "misses": 0,
+   "status": "open",
+   "closed_on": null
+  },
+  {
    "id": "482a49a6e12f",
    "title": "Радник на одржавању објекта / Месар",
    "employer": "ЈКП 24. новембар Лепосавић / СЗР КЛАНИЦА СИМИЋ",
@@ -739,6 +808,66 @@
   }
  ],
  "sources": [
+  {
+   "id": "aprz",
+   "name": "National Extension Agency (APRZ)",
+   "country": "MK",
+   "status": "ok",
+   "note": "",
+   "seen": 4,
+   "kept": 4,
+   "url": "https://agencija.gov.mk/огласи/"
+  },
+  {
+   "id": "ipard",
+   "name": "IPARD Paying Agency",
+   "country": "MK",
+   "status": "ok",
+   "note": "",
+   "seen": 5,
+   "kept": 5,
+   "url": "https://www.ipardpa.gov.mk/mk/Home/Oglasi/1"
+  },
+  {
+   "id": "apliciraj",
+   "name": "Apliciraj.mk",
+   "country": "MK",
+   "status": "ok",
+   "note": "",
+   "seen": 24,
+   "kept": 1,
+   "url": "https://apliciraj.mk/oglasi/kategorija/zemjodelstvo-sumarstvo-i-hortikultura/"
+  },
+  {
+   "id": "vrskazarabota",
+   "name": "Vrska za rabota",
+   "country": "MK",
+   "status": "ok",
+   "note": "",
+   "seen": 8,
+   "kept": 1,
+   "url": "https://vrskazarabota.mk/oglasi"
+  },
+  {
+   "id": "mcms",
+   "name": "MCMS (NGO)",
+   "country": "MK",
+   "status": "ok",
+   "note": "",
+   "seen": 20,
+   "kept": 0,
+   "url": "https://mcms.mk/mk/vesti-i-javnost/oglasi.html"
+  },
+  {
+   "id": "inbox",
+   "name": "Alerts in your inbox (LinkedIn, Facebook, Reklama5...)",
+   "country": "",
+   "status": "empty",
+   "note": "no alert e-mails in the last 3 days",
+   "seen": 0,
+   "kept": 0,
+   "url": ""
+  },
   {
    "id": "erabota",
    "name": "Employment Agency (e-rabota)",
@@ -928,16 +1057,6 @@
    "seen": 0,
    "kept": 0,
    "url": "https://karijera.agromarket.rs/"
-  },
-  {
-   "id": "inbox",
-   "name": "Alerts in your inbox (LinkedIn, Facebook, Reklama5...)",
-   "country": "",
-   "status": "empty",
-   "note": "no alert e-mails in the last 3 days",
-   "seen": 0,
-   "kept": 0,
-   "url": ""
   }
  ],
  "by_hand": [
@@ -1072,6 +1191,9 @@
   "3df988140caa": "2026-12-22",
   "4619587161d9": "2026-12-22",
   "80d57472f65d": "2026-12-22",
-  "f48e188377ea": "2026-12-22"
+  "f48e188377ea": "2026-12-22",
+  "327aecdcba94": "2026-12-22",
+  "5a79b8c89a46": "2026-12-22",
+  "163d353ef8ed": "2026-12-22"
  }
 }
