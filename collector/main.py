@@ -101,7 +101,7 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
     cfg = cfg or {}
     jobs = {j['id']: j for j in old['jobs']}
     skip = dict(old.get('skipped', {}))               # ads already judged as not relevant
-    fresh, touched = [], set()
+    fresh, touched, unscored = [], set(), []
     oldest = (dt.date.fromisoformat(today) - dt.timedelta(days=cfg.get('max_age_days', 60))).isoformat()
     too_old = lambda a: not a.get('deadline') and bool(a.get('posted')) and a['posted'] < oldest
     for a in found:
@@ -114,6 +114,8 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
             j.update(last_seen=today, misses=0)
             if a.get('deadline'):
                 j['deadline'] = a['deadline']
+            if j['fit'] is None and j['status'] == 'open':
+                unscored.append((j, a))                # Gemini had no key or failed on the day it was found
         elif too_old(a):
             skip[i] = today
         elif not (a.get('deadline') and a['deadline'] < today):
@@ -133,6 +135,15 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
         # a classified ad without any date cannot be trusted to be current
         fresh = [a for a in fresh if not too_old(a) and not (a.get('classified') and not a.get('posted') and not a.get('deadline'))]
     verdicts = sort(fresh) if sort and fresh else {}
+
+    for n, v in (sort([a for _, a in unscored]) if sort and unscored else {}).items():
+        j = unscored[n][0]
+        if v.get('is_job') and v.get('agri'):
+            j.update(field=v['field'] if v.get('field') in gemini.FIELDS else j['field'], level=v['level'] if v.get('level') in gemini.LEVELS else j['level'],
+                     fit=max(0, min(100, int(v.get('fit') or 0))), summary=T.no_contacts(T.clean(v.get('summary'), 260)))
+        else:
+            del jobs[j['id']]
+            skip[j['id']] = today
 
     index = {k: j for j in jobs.values() if j['status'] == 'open' and (k := same_job(j))}
     new = []

@@ -210,3 +210,10 @@ def test_old_and_undated_classifieds_are_dropped():
     jobs, new, skip = M.update({'jobs': []}, [c(1), c(2), c(3), c(4, posted='2026-02-01')], OK, '2026-12-22', None, lambda u: pages[u])
     assert [j['title'] for j in new] == ['Агроном 2'] and len(skip) == 2
     assert T.is_offer('Vrsam sreduvanje na dvor') and T.is_offer('Prodavam traktor') and not T.is_offer('Se bara agronom')
+
+
+def test_unscored_ads_are_scored_later():
+    jobs, _, _ = M.update({'jobs': []}, [ad()], OK, '2026-12-22')
+    v = {0: dict(is_job=True, agri=True, field='crops', level='degree', fit=90, summary='x')}
+    jobs, new, _ = M.update({'jobs': jobs}, [ad()], OK, '2026-12-23', lambda ads: v)
+    assert not new and jobs[0]['fit'] == 90
