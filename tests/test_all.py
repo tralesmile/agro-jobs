@@ -1,0 +1,195 @@
+import email.message
+import http.server
+import threading
+
+import pytest
+
+from collector import inbox, mailer, main as M, sources as S, text as T
+from collector.web import Refused, Web
+
+
+# ---------- text
+@pytest.mark.parametrize('s,f', [
+    ('Инженер-агроном', 'crops'), ('Дипломирани инжењер пољопривреде за ратарство', 'crops'), ('Stručnjak za zaštitu bilja', 'crops'),
+    ('Радник на фарми музних крава', 'livestock'), ('Ветеринар', 'vet'), ('Инженер технолог за прехранбени производи', 'food'),
+    ('Шумарски инженер', 'forestry'), ('Министерство за земјоделство, шумарство и водостопанство', 'general'),
+    ('Фармацевт', None), ('Pharmaceutical sales, farmaceutska kuća', None), ('Програмер', None), ('Семеен лекар', None), ('Возач', None)])
+def test_field(s, f):
+    assert T.field_of(s) == f
+
+
+def test_dates_and_privacy():
+    assert T.deadline_in('Скопје Активен до: 01.01.2027') == '2027-01-01'
+    assert T.deadline_in('Оглас истиче: 21.01.2027.') == '2027-01-21'
+    assert T.deadline_in('Објавен 1.2.2026') is None
+    assert T.no_contacts('Јавете се 076 487 048 или a.b@c.mk до 01.01.2027') == 'Јавете се или до 01.01.2027'
+    assert T.public_employer('Индивидуален земјоделец АВИН Петар Петров') == 'Индивидуален земјоделец'
+    assert T.is_seeking('Baram rabota kako agronom') and not T.is_seeking('Potreben agronom')
+
+
+# ---------- page readers
+KARIERA = '''<main><div><article><a href="/job/AA1/frizer"><img alt="x"></a><a href="/company/X/salon">Салон</a><h3><a href="/job/AA1/frizer">Фризер</a></h3><span>Скопје</span><span>Активен до: 26.12.2026</span><a href="/job/AA1/frizer">Погледни оглас</a></article>
+<article><a href="/job/BB2/agronom"></a><a href="/company/Y/pm">Плант-микс</a><h3><a href="/job/BB2/agronom">Агроном</a></h3><span>Скопје</span><span>Активен до: 01.01.2027</span><a href="/job/BB2/agronom">Погледни оглас</a></article>
+<article><h3><a href="/job/CC3/x">Агроном стар</a></h3><span>Огласот е завршен</span></article></div></main>'''
+
+
+def test_links():
+    ads = S.html_links({'link': '/job/[^/]+/[^/]+'}, 'https://kariera.mk/', KARIERA)
+    assert [(a['title'], a['employer'], a['deadline'], a['url']) for a in ads] == [
+        ('Фризер', 'Салон', '2026-12-26', 'https://kariera.mk/job/AA1/frizer'), ('Агроном', 'Плант-микс', '2027-01-01', 'https://kariera.mk/job/BB2/agronom')]
+
+
+def test_nsz_cards():
+    h = ''.join(f'<div class="r"><div><figure></figure><div><h3>{t}</h3><p>{e}</p></div></div><p>Оглас истиче: {d}.</p></div>' for t, e, d in
+                [('Агроном', 'А ДОО Вршац', '24.12.2026'), ('Возач', 'Б Ниш', '20.01.2027')])
+    ads = S.html_cards('https://nsz.gov.rs/x', f'<main><h2>Послови ( 2 )</h2><div>{h}</div></main>')
+    assert [(a['title'], a['employer'], a['deadline']) for a in ads] == [('Агроном', 'А ДОО Вршац', '2026-12-24'), ('Возач', 'Б Ниш', '2027-01-20')]
+
+
+def test_feed_unwraps_google():
+    x = '<feed><entry><title>&lt;b&gt;Агроном&lt;/b&gt; оглас</title><link href="https://www.google.com/url?rct=j&amp;url=https://firma.mk/oglas/1&amp;ct=ga"/><content>Рок 10.01.2027</content></entry></feed>'
+    a = S.parse_feed(x)[0]
+    assert (a['title'], a['url'], a['deadline']) == ('Агроном оглас', 'https://firma.mk/oglas/1', '2027-01-10')
+
+
+def mail(sender, html):
+    m = email.message.EmailMessage()
+    m['From'] = sender
+    m.set_content('x')
+    m.add_alternative(html, subtype='html')
+    return m
+
+
+def test_inbox_keeps_only_clean_links():
+    li = inbox.parse(mail('LinkedIn <jobalerts-noreply@linkedin.com>', '<td><a href="https://www.linkedin.com/comm/jobs/view/4012345678/?trackingId=SECRET&otpToken=TOK">Agronomist</a> Firma, Skopje</td><a href="https://www.linkedin.com/comm/unsubscribe?x=1">Unsubscribe</a>'))
+    assert [(a['title'], a['url']) for a in li] == [('Agronomist', 'https://www.linkedin.com/jobs/view/4012345678')]
+    fb = inbox.parse(mail('Facebook <groupupdates@facebookmail.com>', '<div>Petar Petrov: потребен агроном <a href="https://www.facebook.com/groups/agro.mk/permalink/99887766/?notif_id=1">See post</a></div>'))
+    assert fb[0]['url'] == 'https://www.facebook.com/groups/agro.mk/posts/99887766' and 'Petar' not in fb[0]['title']
+    assert inbox.parse(mail('x@evil-linkedin.com', '<a href="https://www.linkedin.com/jobs/view/4012345678">x</a>')) == []
+
+
+# ---------- bookkeeping
+def ad(title='Агроном', sid='a', url='https://a.mk/1', dl='2027-01-10', emp='Агро Фирма ДООЕЛ', **k):
+    return dict(title=title, employer=emp, city='Скопје', url=url, deadline=dl, text='', sid=sid, sname=sid.upper(), country='MK', **k)
+
+
+OK = [dict(id='a', status='ok'), dict(id='b', status='ok')]
+
+
+def test_life_of_an_ad():
+    jobs, new, _ = M.update({'jobs': []}, [ad(), ad(sid='b', url='https://b.mk/9', emp='АГРО ФИРМА')], OK, '2026-12-22')
+    assert len(jobs) == len(new) == 1 and jobs[0]['also_on'][0]['url'] == 'https://b.mk/9'
+    jobs, new, _ = M.update({'jobs': jobs}, [ad()], OK, '2026-12-23')
+    assert not new and jobs[0]['first_seen'] == '2026-12-22'
+    jobs, _, _ = M.update({'jobs': jobs}, [], OK, '2027-01-11')
+    assert jobs[0]['status'] == 'closed'
+    jobs, _, _ = M.update({'jobs': jobs}, [ad(dl='2027-02-01')], OK, '2027-01-12')
+    assert jobs[0]['status'] == 'open' and jobs[0]['deadline'] == '2027-02-01'
+
+
+def test_broken_source_does_not_close_ads():
+    jobs, _, _ = M.update({'jobs': []}, [ad(dl=None)], OK, '2026-12-01')
+    for d in range(2, 9):
+        jobs, _, _ = M.update({'jobs': jobs}, [], [dict(id='a', status='error')], f'2026-12-0{d}')
+    assert jobs[0]['status'] == 'open'
+    for d in (10, 11, 12):
+        jobs, _, _ = M.update({'jobs': jobs}, [], OK, f'2026-12-{d}')
+    assert jobs[0]['status'] == 'closed'
+
+
+def test_gemini_verdicts():
+    v = {0: dict(is_job=True, agri=True, field='crops', level='degree', fit=88, summary='Advise farmers, call 070 123 456', employer='', city=''), 1: dict(is_job=False, agri=True, field='crops', level='manual', fit=0, summary='')}
+    two = [ad(), ad('Продавам трактор', url='https://a.mk/2')]
+    jobs, new, skip = M.update({'jobs': []}, two, OK, '2026-12-22', lambda ads: v)
+    assert len(jobs) == 1 and jobs[0]['fit'] == 88 and '070' not in jobs[0]['summary'] and len(skip) == 1
+    calls = []
+    M.update({'jobs': jobs, 'skipped': skip}, two, OK, '2026-12-23', lambda ads: calls.append(ads) or {})
+    assert not calls                                   # nothing is paid for twice
+
+
+def test_mail_escapes():
+    jobs, new, _ = M.update({'jobs': []}, [ad('<script>x</script> Агроном')], OK, '2026-12-22')
+    subject, text, html = mailer.build(new, [], [('B', 'HTTP 500')], 1, 'https://x.github.io/y/')
+    assert subject == '1 new agriculture job' and '<script>' not in html and 'HTTP 500' in html
+    assert mailer.build([], [], [], 0, '')[0] == 'No new agriculture jobs today'
+
+
+# ---------- a small local website, including a copy of how the e-rabota form behaves
+CARD = '<td><table><tr><td>Занимање:</td><td>{t}</td><td><a href=""></a></td></tr><tr><td>Објавен на:</td><td>09.12.2026</td></tr><tr><td>Валиден до:</td><td>08.03.2027</td></tr><tr><td>Правно лице:</td><td>{e}</td></tr><tr><td>Место:</td><td>Прилеп</td></tr><tr><td>E-mail:</td><td>a@b.mk</td></tr></table></td>'
+ERABOTA = '''<table><tr><td>Центар</td><td><input type="text"></td></tr><tr><td>Занимање (според НКЗ)</td><td><table><tr><td><input type="text" id="z"></td></tr></table></td></tr>
+<tr><td><a href="OglasSearch.aspx">Исчисти</a></td><td><a href="javascript:;" id="go">GO</a></td></tr></table><div id="r"></div><script>
+const all=[%s];let hit=[],p=0;const r=document.getElementById('r');
+function show(){r.innerHTML=hit.length?'Страна '+(p+1)+' од '+hit.length+' <img alt="Next" width=9 height=9><table><tr>'+hit[p][1]+'</tr></table>':'Нема пронајдени записи.';const n=r.querySelector('img');if(n)n.onclick=()=>{p++;setTimeout(show,300)}}
+document.getElementById('go').onclick=()=>{const q=document.getElementById('z').value;hit=all.filter(x=>x[0].toLowerCase().includes(q));p=0;setTimeout(show,400)}</script>'''
+
+
+@pytest.fixture(scope='module')
+def site():
+    import json
+    rows = ','.join(json.dumps([t, CARD.format(t=t, e=e)], ensure_ascii=False) for t, e in [('Инженер-агроном', 'Зигот'), ('Земјоделски работник', 'Борец'), ('Земјоделски техничар', 'Витториа'), ('Правник', 'X')])
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a): pass
+
+        def do_GET(self):
+            code, body = {'/robots.txt': (200, 'User-agent: *\nDisallow: /private*\n'), '/list': (200, KARIERA), '/er': (200, ERABOTA % rows), '/blocked': (403, 'no')}.get(self.path, (404, ''))
+            self.send_response(code)
+            self.send_header('Content-Type', 'text/plain' if self.path == '/robots.txt' else 'text/html; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(body.encode())
+    s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    yield f'http://127.0.0.1:{s.server_port}'
+    s.shutdown()
+
+
+def test_politeness(site):
+    w = Web()
+    with pytest.raises(Refused):
+        w.get(site + '/private/1')
+    with pytest.raises(Refused):
+        w.get(site + '/blocked')
+
+
+def test_erabota_form(site):
+    w = Web()
+    try:
+        ads = S.erabota({'urls': [site + '/er'], 'terms': ['агроном', 'овошт', 'земјодел']}, w)
+    finally:
+        w.close()
+    assert [(a['title'], a['employer'], a['city'], a['deadline']) for a in ads] == [('Инженер-агроном', 'Зигот', 'Прилеп', '2027-03-08'), ('Земјоделски работник', 'Борец', 'Прилеп', '2027-03-08'), ('Земјоделски техничар', 'Витториа', 'Прилеп', '2027-03-08')]
+
+
+def test_whole_collect(site):
+    cfg = {'sources': [dict(id='k', name='K', country='MK', type='links', link='/job/[^/]+/[^/]+', urls=[site + '/list']), dict(id='x', name='X', country='MK', type='links', link='x', urls=[site + '/blocked'])]}
+    found, health = M.collect(cfg, Web())
+    assert [a['title'] for a in found] == ['Агроном'] and [h['status'] for h in health] == ['ok', 'refused']
+
+
+def test_gemini_call(monkeypatch):
+    import json
+    from collector import gemini
+
+    class R:
+        ok, status_code = True, 200
+        def __init__(s, d): s.d = d
+        def json(s): return s.d
+        def raise_for_status(s): pass
+    monkeypatch.setenv('GEMINI_API_KEY', 'k')
+    monkeypatch.setattr(gemini.time, 'sleep', lambda *_: None)
+    G = ['generateContent']
+    monkeypatch.setattr(gemini.requests, 'get', lambda *a, **k: R({'models': [{'name': 'models/' + n, 'supportedGenerationMethods': G} for n in ('gemini-9-pro', 'gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-4-flash-lite-preview')]}))
+    seen = []
+
+    def post(url, headers, json: dict, timeout):
+        seen.append(url)
+        n = [int(x) for x in __import__('re').findall(r'<ad n="(\d+)">', json['contents'][0]['parts'][0]['text'])]
+        return R({'candidates': [{'content': {'parts': [{'text': __import__('json').dumps([{'n': i, 'fit': 50} for i in n])}]}}]})
+    monkeypatch.setattr(gemini.requests, 'post', post)
+    out = gemini.Gemini('me').sort([ad(url=f'https://a.mk/{i}') for i in range(15)])
+    assert len(out) == 15 and len(seen) == 2 and 'gemini-3.5-flash-lite:generateContent' in seen[0]
+
+
+def test_pdf_pieces():
+    w = S.pdf_windows('Медицина\n\nЛекар опште праксе, Ниш\n\nПољопривреда\n\nЗИ ФАРМ ДОО\n\nДипломирани инжењер пољопривреде, рок 30.12.2026.\n\nТрговина\n\nПродавац')
+    assert any('инжењер пољопривреде' in x for x in w) and not any('Лекар опште' in x and 'инжењер' in x for x in w)

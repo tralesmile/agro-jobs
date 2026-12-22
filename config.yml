@@ -1,0 +1,214 @@
+# Everything you may want to change lives in this file.
+
+# Used by Gemini to score ads. This repository is public, so keep it general.
+# For a private version, add a secret called PROFILE and it replaces this text.
+profile: >
+  Master's degree in agricultural sciences from the Faculty of Agricultural
+  Sciences and Food, Skopje. Speaks Macedonian. Looking for agronomist, adviser,
+  quality, research, project and public-sector roles in North Macedonia and Serbia.
+
+max_detail_pages: 60      # ad pages opened per day
+keep_closed_days: 180     # how long closed ads stay on the site
+
+# type: links   = page with links to ads that match "link"
+#       cards   = page with ads that have no link of their own (NSZ)
+#       erabota = Employment Agency of North Macedonia search form
+#       pdf     = page that links to PDF issues with many ads
+#       rss     = RSS or Atom feed
+# all_agri: true means the page only holds agriculture jobs, so no keyword is needed.
+sources:
+  # ---------------- North Macedonia ----------------
+  - id: erabota
+    name: Employment Agency (e-rabota)
+    country: MK
+    type: erabota
+    urls: [https://e-rabota.av.gov.mk/OglasSearch.aspx]
+    terms: [агроном, земјодел, градинар, овошт, лозар, сточар, шумар, ветеринар, фарма, растител, тракторист, прехран, цвеќ, винар, млекар]
+  - id: kariera
+    name: Kariera.mk
+    country: MK
+    type: links
+    link: '/job/[^/]+/[^/]+'
+    urls:
+      - https://kariera.mk/
+      - https://kariera.mk/administracija
+      - https://kariera.mk/search?s=агроном
+      - https://kariera.mk/search?s=земјодел
+      - https://kariera.mk/search?s=агро
+      - https://kariera.mk/search?s=ветеринар
+      - https://kariera.mk/search?s=прехранбен
+  - id: vrabotuvanje
+    name: Vrabotuvanje.com
+    country: MK
+    type: links
+    render: true          # opened in a real browser because the list is drawn by JavaScript
+    link: '/rabota/[0-9a-f-]{30,}/[^/?#]+'
+    urls: [https://www.vrabotuvanje.com.mk/rabotni-mesta, https://www.vrabotuvanje.com.mk/]
+  - id: mzsv
+    name: Ministry of Agriculture (MK)
+    country: MK
+    type: links
+    all_agri: true
+    public_sector: true
+    link: '/javni-oglasi/[^/?#]+$'
+    urls: [https://www.mzsv.gov.mk/mk-MK/odnosi-so-javnost/javni-oglasi]
+  - id: najdirabota
+    name: NajdiRabota
+    country: MK
+    type: links
+    link: '/(vacancy|vacancies|oglas|job)/(?!search)[^?#]+'
+    urls: [https://www.najdirabota.com.mk/, https://www.najdirabota.com.mk/vacancy/search]
+  - id: vrabotise
+    name: Vraboti.se
+    country: MK
+    type: links
+    link: 'vraboti\.se/(?!category|blog|tag)[^?#]*(oglas|job|rabota)[^?#]*/[^?#]+'
+    urls: [https://vraboti.se/]
+  - id: pazar3
+    name: Pazar3 agriculture jobs
+    country: MK
+    type: links
+    all_agri: true
+    classifieds: true
+    link: '/(ad|oglas)/.+/\d+'
+    urls:
+      - https://www.pazar3.mk/ads/jobs-business/work/agriculture
+      - https://www.pazar3.mk/ads/jobs-business/work/q-agronom
+  - id: javnaadm
+    name: Javna Administracija
+    country: MK
+    type: links
+    public_sector: true
+    link: 'javnaadministracija\.mk/20\d\d/\d\d/\d\d/'
+    urls: [https://javnaadministracija.mk/category/oglasi-za-vrabotuvane/]
+  - id: fva
+    name: Food and Veterinary Agency (MK)
+    country: MK
+    type: links
+    public_sector: true
+    must: 'оглас|oglas|vacanc'
+    link: 'fva\.gov\.mk/.+'
+    urls: [https://fva.gov.mk/en/advertisements]
+  - id: eeas
+    name: EU Delegation Skopje
+    country: MK
+    type: links
+    link: 'eeas\.europa\.eu/.+'
+    must: 'vacanc|assistant|expert|adviser|оглас'
+    urls: [https://www.eeas.europa.eu/delegations/north-macedonia_mk]
+  - id: undp_mk
+    name: UN jobs, Skopje
+    country: MK
+    type: links
+    link: 'undpjobs\.net/(job|vacan|detail)[^?#]*'
+    urls: [https://undpjobs.net/location/Macedonia/Skopje]
+  - id: zemjodelie
+    name: Zemjodelie.mk
+    country: MK
+    type: links
+    must: 'вработ|потребен|потребни|работа за'
+    link: 'zemjodelie\.mk/20\d\d/\d\d/\d\d/'
+    urls: [https://zemjodelie.mk/category/oglasi/]
+
+  # ---------------- Serbia ----------------
+  - id: nsz
+    name: National Employment Service (NSZ)
+    country: RS
+    type: cards
+    urls:
+      - https://nsz.gov.rs/employee/jobs/search?keyword=пољопривред
+      - https://nsz.gov.rs/employee/jobs/search?keyword=агроном
+      - https://nsz.gov.rs/employee/jobs/search?keyword=poljopriv
+      - https://nsz.gov.rs/employee/jobs/search?keyword=agronom
+      - https://nsz.gov.rs/employee/jobs/search?keyword=ветеринар
+      - https://nsz.gov.rs/employee/jobs/search?keyword=заштит биља
+      - https://nsz.gov.rs/employee/jobs/search?keyword=прехрамб
+      - https://nsz.gov.rs/employee/jobs/search?keyword=шумар
+      - https://nsz.gov.rs/employee/jobs/search?keyword=фарм
+  - id: nsz_pdf
+    name: NSZ weekly paper "Poslovi"
+    country: RS
+    type: pdf
+    link: 'Poslovi[^/]*\.pdf'
+    urls: [https://nsz.gov.rs/sadrzaj/pdf-arhiva-poslova/4108]
+  - id: infostud
+    name: Poslovi Infostud
+    country: RS
+    type: links
+    link: '/posao/[^/]+/[^/]+/\d+'
+    urls:
+      - https://poslovi.infostud.com/oglasi-za-posao-agronom
+      - https://poslovi.infostud.com/oglasi-za-posao-poljoprivreda
+      - https://poslovi.infostud.com/oglasi-za-posao-inženjer-poljoprivrede-agronom
+      - https://poslovi.infostud.com/oglasi-za-posao-veterinar
+      - https://poslovi.infostud.com/oglasi-za-posao-prehrambeni-tehnolog
+      - https://poslovi.infostud.com/poslodavac/Delta-Agrar/6765
+  - id: halo
+    name: Halo Oglasi
+    country: RS
+    type: links
+    all_agri: true
+    link: '/posao/[^/]+/[^/]+/\d{8,}'
+    urls: [https://www.halooglasi.com/posao/ponuda-poslova-poljoprivreda-veterina]
+  - id: poslovirs
+    name: Poslovi.rs
+    country: RS
+    type: links
+    link: '/job/[^/]+/[^/]+-\d+'
+    urls: [https://www.poslovi.rs/category/poljoprivreda-i-sumarstvo]
+  - id: agroklub
+    name: Agroklub
+    country: RS
+    type: links
+    all_agri: true
+    link: '/poljoprivredni-oglasnik/oglas/[^/]+/\d+'
+    urls: [https://www.agroklub.rs/poljoprivredni-oglasnik/ponuda-poslova/]
+  - id: sljaka
+    name: Sljaka
+    country: RS
+    type: links
+    all_agri: true
+    link: 'sljaka\.com/posao/[^/?#]+'
+    urls: [https://sljaka.com/kategorija-posla/poljoprivreda/, https://sljaka.com/zanimanje/agronom/]
+  - id: oglasiposao
+    name: Oglasi Posao
+    country: RS
+    type: links
+    all_agri: true
+    link: 'oglasiposao\.in\.rs/posao/[^/?#]+'
+    urls: [https://oglasiposao.in.rs/kategorija-posla/poljoprivreda/]
+  - id: goglasi
+    name: Goglasi (searches many small sites)
+    country: RS
+    type: links
+    link: 'goglasi\.com/(oglas|ad|posao/(?!search))[^?#]+'
+    urls: ['https://www.goglasi.com/posao/search?q=poljoprivredni&categoryId=198', 'https://www.goglasi.com/posao/search?q=agronom&categoryId=198']
+  - id: agromarket
+    name: Agromarket careers
+    country: RS
+    type: links
+    all_agri: true
+    link: 'karijera\.agromarket\.rs/jobs/(?!postani)[^?#]+'
+    urls: [https://karijera.agromarket.rs/]
+  - id: minpolj
+    name: Ministry of Agriculture (RS)
+    country: RS
+    type: links
+    all_agri: true
+    public_sector: true
+    must: 'конкурс за попуњавање|konkurs za popunjavanje|радн\w+ мест'
+    link: 'minpolj\.gov\.rs/.+'
+    urls: [https://minpolj.gov.rs/]
+
+# Sites that a program may not or cannot read. The page shows them as buttons,
+# and their own email alerts are picked up from your inbox (see README, step 5).
+by_hand:
+  - {name: LinkedIn, country: MK, url: 'https://www.linkedin.com/jobs/search/?keywords=agronomist&location=North%20Macedonia'}
+  - {name: LinkedIn, country: RS, url: 'https://www.linkedin.com/jobs/search/?keywords=agronom&location=Serbia'}
+  - {name: Facebook groups, country: MK, url: 'https://www.facebook.com/search/groups/?q=агрономи%20македонија'}
+  - {name: Facebook posts, country: MK, url: 'https://www.facebook.com/search/posts/?q=потребен%20агроном'}
+  - {name: Facebook groups, country: RS, url: 'https://www.facebook.com/search/groups/?q=posao%20poljoprivreda%20agronom'}
+  - {name: Facebook posts, country: RS, url: 'https://www.facebook.com/search/posts/?q=potreban%20agronom'}
+  - {name: Reklama5, country: MK, url: 'https://reklama5.mk/'}
+  - {name: KupujemProdajem, country: RS, url: 'https://www.kupujemprodajem.com/poslovi/poljoprivreda/grupa/2546/2558/1'}
+  - {name: Jooble, country: RS, url: 'https://rs.jooble.org/posao-agronom'}

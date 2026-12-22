@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Agriculture jobs in Macedonia and Serbia</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231d5c3a'/%3E%3Cpath d='M8 14V6M8 9C4 9 3 6 3 4c3 0 5 2 5 5zm0-2c0-3 2-5 5-5 0 3-1 5-5 5z' stroke='%23f2c230' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Agriculture jobs in Macedonia and Serbia</h1>
+  <p id="lead">Loading ads…</p>
+</header>
+
+<div class="layout">
+  <details class="filters" id="filters" open>
+    <summary>Filters</summary>
+    <form id="form" autocomplete="off">
+      <label for="q">Search</label>
+      <input id="q" type="search" placeholder="агроном, Prilep, seed…">
+
+      <fieldset><legend>Country</legend>
+        <label class="tick"><input type="checkbox" name="country" value="MK"> Macedonia</label>
+        <label class="tick"><input type="checkbox" name="country" value="RS"> Serbia</label>
+      </fieldset>
+      <fieldset><legend>Kind of work</legend>
+        <label class="tick"><input type="checkbox" name="level" value="degree"> Needs a degree</label>
+        <label class="tick"><input type="checkbox" name="level" value="technical"> Technician</label>
+        <label class="tick"><input type="checkbox" name="level" value="manual"> Manual work</label>
+        <label class="tick"><input type="checkbox" name="level" value="unknown"> Not clear from the ad</label>
+      </fieldset>
+      <fieldset><legend>Field</legend><div id="fields"></div></fieldset>
+
+      <label for="city">Town</label>
+      <select id="city"></select>
+      <label for="source">Found on</label>
+      <select id="source"></select>
+      <label for="fit">Match with my profile</label>
+      <select id="fit">
+        <option value="0">Any</option><option value="40">40% or more</option>
+        <option value="60">60% or more</option><option value="80">80% or more</option>
+      </select>
+      <fieldset><legend>Only show</legend>
+        <label class="tick"><input type="checkbox" id="fresh"> New in the last 3 days</label>
+        <label class="tick"><input type="checkbox" id="soon"> Closing within 7 days</label>
+        <label class="tick"><input type="checkbox" id="public"> Public sector</label>
+      </fieldset>
+      <button type="button" id="clear">Clear filters</button>
+    </form>
+  </details>
+
+  <main>
+    <div class="bar">
+      <div class="views" role="group" aria-label="Which ads to show">
+        <button type="button" data-view="open" aria-pressed="true">Open</button>
+        <button type="button" data-view="saved" aria-pressed="false">Saved</button>
+        <button type="button" data-view="applied" aria-pressed="false">Applied</button>
+        <button type="button" data-view="closed" aria-pressed="false">Closed</button>
+        <button type="button" data-view="hidden" aria-pressed="false">Hidden</button>
+      </div>
+      <label class="sort">Sort by
+        <select id="sort"><option value="deadline">Deadline</option><option value="new">Newest</option><option value="fit">Best match</option></select>
+      </label>
+    </div>
+    <p id="count" aria-live="polite"></p>
+    <div id="scale" class="scale" aria-hidden="true"></div>
+    <ol id="list"></ol>
+
+    <section aria-labelledby="hand">
+      <h2 id="hand">Open these yourself</h2>
+      <p>These sites block or limit automatic reading. Turn on their e-mail alerts and new ads can show up here too.</p>
+      <ul id="byhand"></ul>
+    </section>
+    <section aria-labelledby="src">
+      <h2 id="src">Where the ads come from</h2>
+      <div class="scroll"><table id="sources"><thead><tr><th>Source</th><th>Last run</th><th>Ads seen</th><th>Agriculture</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
