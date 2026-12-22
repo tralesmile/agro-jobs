@@ -143,7 +143,10 @@ def erabota(src, web):
         go = find("""row('a', 'Исчисти')?.querySelector('a[href^="javascript"]')""")
         if not box or not go:
             raise RuntimeError('the search form has changed')
-        for term in src['terms']:
+        worked = 0
+        for n, term in enumerate(src['terms']):
+            if n == 4 and not worked:
+                raise RuntimeError('the search form does not answer')
             box.fill(term)
             before = pg.content()
             go.scroll_into_view_if_needed(timeout=5000)
@@ -159,8 +162,9 @@ def erabota(src, web):
             pg.wait_for_timeout(1500)
             if debug:
                 html = pg.content()
-                k = html.find('Занимање:')
-                print('DEBUG', term, len(html_erabota(html)), re.findall(r'Страна \d+ од \d+|Нема пронајдени', html)[:1], re.sub(r'\s+', ' ', html[max(0, k - 200):k + 350]) if k > 0 else 'no cards', flush=True)
+                print('DEBUG', term, re.findall(r'Страна \d+ од \d+|Нема пронајдени', html)[:1], [a['title'] for a in html_erabota(html)][:3], flush=True)
+            shown = html_erabota(pg.content())
+            worked += not shown or any(T.latin(term) in T.latin(a['title']) for a in shown)
             for _ in range(10):                      # result pages
                 for ad in html_erabota(pg.content()):
                     if T.latin(term) in T.latin(ad['title']):     # ignore a list that did not refresh

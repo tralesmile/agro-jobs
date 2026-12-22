@@ -64,8 +64,10 @@ class Web:
             from playwright.sync_api import sync_playwright
             self._pw = sync_playwright().start()
             self._browser = self._pw.chromium.launch()
+            # Older sites switch their scripts off for unknown browsers, so name the engine and the bot (as Googlebot does)
+            self._ua = f'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{self._browser.version} Safari/537.36 {UA}'
         self._wait(urlsplit(url).netloc)
-        pg = self._browser.new_page(user_agent=UA, locale='mk-MK')
+        pg = self._browser.new_page(user_agent=self._ua, locale='mk-MK')
         try:
             resp = pg.goto(url, timeout=60000, wait_until='domcontentloaded')
             pg.wait_for_timeout(4000)
