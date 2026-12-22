@@ -111,10 +111,12 @@ _LABELS = {'Занимање': 'title', 'Објавен на': 'posted', 'Вал
 
 def html_erabota(html):
     out = []
-    for cell in BeautifulSoup(html, 'lxml').find_all('td', string=re.compile(r'^\s*Занимање:\s*$')):
+    for cell in BeautifulSoup(html, 'lxml').find_all('td'):
+        if cell.find('td') or T.clean(cell.get_text()) != 'Занимање:':
+            continue
         ad = {}
         for tr in cell.find_parent('table').find_all('tr'):
-            td = tr.find_all('td')
+            td = tr.find_all('td', recursive=False)
             key = _LABELS.get(td[0].get_text(strip=True).rstrip(':')) if len(td) > 1 else None
             if key:
                 ad[key] = T.clean(td[1].get_text(' '))
@@ -156,8 +158,9 @@ def erabota(src, web):
                     break
             pg.wait_for_timeout(1500)
             if debug:
-                body = re.sub(r'\s+', ' ', pg.inner_text('body'))
-                print('DEBUG', term, '| box:', box.input_value(), '| button:', b, go.evaluate('e => e.outerHTML')[:300], '|', body[body.find('Резултати'):][:260], flush=True)
+                html = pg.content()
+                k = html.find('Занимање:')
+                print('DEBUG', term, len(html_erabota(html)), re.findall(r'Страна \d+ од \d+|Нема пронајдени', html)[:1], re.sub(r'\s+', ' ', html[max(0, k - 200):k + 350]) if k > 0 else 'no cards', flush=True)
             for _ in range(10):                      # result pages
                 for ad in html_erabota(pg.content()):
                     if T.latin(term) in T.latin(ad['title']):     # ignore a list that did not refresh
