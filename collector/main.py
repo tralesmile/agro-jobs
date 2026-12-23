@@ -218,6 +218,9 @@ def main():
         cfg['sources'] = [s for s in cfg['sources'] if s['id'] in opt.only.split(',')]
     old = json.loads(DATA.read_text('utf8')) if DATA.exists() else {'jobs': []}
     today = dt.date.today().isoformat()
+    if os.getenv('RUN_BY') == 'schedule' and old.get('mailed_on') == today:
+        print('today\'s e-mail was already sent, so this backup run has nothing to do')
+        return
     web, extra = Web(), []
     try:
         found, health = collect(cfg, web)
@@ -237,23 +240,30 @@ def main():
     if opt.only:                                       # keep the other sources' status
         ids = {h['id'] for h in health}
         health += [h for h in old.get('sources', []) if h['id'] not in ids]
-    DATA.write_text(json.dumps(dict(updated=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'), jobs=jobs, sources=health,
-                                    by_hand=cfg['by_hand'], skipped=skip), ensure_ascii=False, indent=1), 'utf8')
+    out = dict(updated=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'), mailed_on=old.get('mailed_on', ''), jobs=jobs, sources=health,
+               by_hand=cfg['by_hand'], skipped=skip)
+    save = lambda: DATA.write_text(json.dumps(out, ensure_ascii=False, indent=1), 'utf8')
+    save()
     opened = [j for j in jobs if j['status'] == 'open']
     print(f'{len(new)} new, {len(opened)} open, {len(jobs) - len(opened)} closed')
     if opt.no_email or not (os.getenv('MAIL_USER') and os.getenv('MAIL_APP_PASSWORD')):
         print('e-mail skipped')
         return
     soon = (dt.date.today() + dt.timedelta(days=3)).isoformat()
-    ids = {j['id'] for j in new}
     only = cfg.get('email_countries') or ['MK', 'RS']
     mine = lambda j: j['country'] in only
+    unsent = [j for j in opened if mine(j) and not j.get('mailed')]      # also ads from test runs or a day when the e-mail failed
+    ids = {j['id'] for j in unsent}
     closing = [j for j in opened if j['deadline'] and j['deadline'] <= soon and j['id'] not in ids and mine(j)]
     problems = [(h['name'], h['note']) for h in health if h['status'] in ('error', 'refused') and h['country'] in [*only, '']] + extra
     try:
-        mailer.send(*mailer.build([j for j in new if j['status'] == 'open' and mine(j)], closing, problems, sum(map(mine, opened)),
+        mailer.send(*mailer.build(unsent, closing, problems, sum(map(mine, opened)),
                                     os.getenv('SITE_URL', ''), ' and '.join(mailer.FLAG[c] for c in only)))
         print('e-mail sent')
+        for j in unsent:
+            j['mailed'] = True
+        out['mailed_on'] = today
+        save()
     except Exception as x:
         print(f'::error::The e-mail could not be sent ({type(x).__name__}). Check MAIL_USER and MAIL_APP_PASSWORD.')
         (ROOT / '.mail_failed').touch()                # the site is still published; the run is marked failed at the end

@@ -3,6 +3,8 @@ name: Daily job search
 on:
   schedule:
     - cron: '23 4 * * *'        # 04:23 UTC = 05:23 in Skopje and Belgrade in winter, 06:23 in summer
+    - cron: '47 5 * * *'        # backups: GitHub sometimes skips a run. They do nothing if today's e-mail was sent
+    - cron: '17 8 * * *'
   workflow_dispatch:            # the "Run workflow" button
     inputs:
       only: { description: 'Only these source ids, comma-separated (for testing, sends no e-mail)', required: false, default: '' }
@@ -50,6 +52,7 @@ jobs:
           ALERT_FEEDS: ${{ secrets.ALERT_FEEDS }}
           PROFILE: ${{ secrets.PROFILE }}
           ONLY: ${{ inputs.only }}
+          RUN_BY: ${{ github.event_name }}
           DEBUG_SOURCES: ${{ inputs.only }}
           SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: python -m collector.main ${ONLY:+--no-email --only "$ONLY"}

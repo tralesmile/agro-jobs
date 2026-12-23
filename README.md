@@ -26,7 +26,8 @@ Never write any of these into a file. Tip: use a separate Gmail account just for
 can open the whole mailbox.
 
 **4. First run.** Actions > Daily job search > Run workflow. After that it runs every day at 04:23 UTC
-(05:23 in winter, 06:23 in summer). GitHub can start it a little late.
+(05:23 in winter, 06:23 in summer). GitHub can start it late or skip it, so there are two backup times
+(05:47 and 08:17 UTC) that only do something if the day's e-mail has not been sent.
 
 **5. LinkedIn, Facebook, Reklama5, Halo Oglasi and the rest of the web.** These do not allow programs to read them,
 so the project reads the alerts they send you. Send all of them to the `MAIL_USER` mailbox:

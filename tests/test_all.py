@@ -250,6 +250,12 @@ def test_mail_goes_to_everyone_and_only_for_macedonia(monkeypatch, tmp_path):
     body = sent[0].get_body(('html',)).get_content()
     assert sent[0]['Subject'] == '1 new agriculture job' and 'Srbija' not in body and 'SerbianSite' not in body and '1 ads are open right now in Macedonia' in body
     assert len(json.loads((tmp_path / 'jobs.json').read_text())['jobs']) == 2      # the page keeps both countries
+    monkeypatch.setenv('RUN_BY', 'schedule')
+    main_mod.main()
+    assert len(sent) == 3                              # a backup run does not repeat the e-mail
+    monkeypatch.setenv('RUN_BY', 'workflow_dispatch')
+    main_mod.main()
+    assert len(sent) == 6 and sent[-1]['Subject'].startswith('No new')     # and no ad is announced twice
 
 
 def test_word_ads():
