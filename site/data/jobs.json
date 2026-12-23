@@ -1,29 +1,7 @@
 {
- "updated": "2026-12-22T12:44+00:00",
+ "updated": "2026-12-23T11:11+00:00",
+ "mailed_on": "2026-12-23",
  "jobs": [
-  {
-   "id": "f736e2fea8ed",
-   "title": "Продавач/ка - Касиер/ка - Расадник",
-   "employer": "ДТ Стокомак ДОО",
-   "city": "Скопје",
-   "country": "MK",
-   "url": "https://kariera.mk/job/q7AmRfk1jEW8S_9nBuG54g/prodavach-ka-kasier-ka-rasadnik",
-   "hint": "",
-   "source": "kariera",
-   "source_name": "Kariera.mk",
-   "also_on": [],
-   "field": "crops",
-   "level": "technical",
-   "public": false,
-   "fit": 45,
-   "summary": "Seller and cashier needed for a plant nursery department.",
-   "deadline": "2026-12-22",
-   "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
-   "misses": 0,
-   "status": "open",
-   "closed_on": null
-  },
   {
    "id": "6b6750300b54",
    "title": "Ветеринарен техничар",
@@ -42,10 +20,11 @@
    "summary": "Veterinary technician needed at a veterinary clinic.",
    "deadline": "2026-12-23",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "9f6a85078941",
@@ -65,10 +44,11 @@
    "summary": "Food technology engineer needed for food production and processing duties.",
    "deadline": "2026-12-23",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "b8c627d0db25",
@@ -88,10 +68,11 @@
    "summary": "Food technology engineer needed for food products.",
    "deadline": "2026-12-23",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "43abea18d17b",
@@ -111,10 +92,11 @@
    "summary": "International CAP Consultant needed to advise MAFWE on aligning the Law on Agriculture and Rural Development with EU CAP.",
    "deadline": "2026-12-24",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "8d5f1c541d3f",
@@ -134,10 +116,11 @@
    "summary": "Temporary employment advertisement at the Ministry of Agriculture, Forestry and Water Economy in North Macedonia.",
    "deadline": "2026-12-24",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "111b12e3da91",
@@ -157,10 +140,11 @@
    "summary": "Temporary employment advertisement at the Ministry of Agriculture, Forestry and Water Economy in North Macedonia.",
    "deadline": "2026-12-24",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "e69e9151dbf8",
@@ -180,7 +164,7 @@
    "summary": "Graduate agricultural engineer for crop production wanted in Vrsac, Serbia.",
    "deadline": "2026-12-24",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
    "closed_on": null
@@ -203,7 +187,7 @@
    "summary": "Food technologist position in Belgrade, Serbia.",
    "deadline": "2026-12-24",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
    "closed_on": null
@@ -226,10 +210,58 @@
    "summary": "Forestry technician position in Varvarin, Krusevac, Serbia.",
    "deadline": "2026-12-24",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
    "closed_on": null
+  },
+  {
+   "id": "5d1664e893cf",
+   "title": "Берач на земјоделски производи",
+   "employer": "ЃО-РОС ДОО с.Сопот Кавадарци",
+   "city": "Кавадарци",
+   "country": "MK",
+   "url": "https://e-rabota.av.gov.mk/OglasSearch.aspx",
+   "hint": "Search for \"Берач на земјоделски производи\" in the occupation box",
+   "source": "erabota",
+   "source_name": "Employment Agency (e-rabota)",
+   "also_on": [],
+   "field": "crops",
+   "level": "manual",
+   "public": false,
+   "fit": 30,
+   "summary": "Agricultural produce picker needed in Kavadarci.",
+   "deadline": "2026-12-25",
+   "first_seen": "2026-12-23",
+   "last_seen": "2026-12-23",
+   "misses": 0,
+   "status": "open",
+   "closed_on": null,
+   "mailed": true
+  },
+  {
+   "id": "2f2cabcd42ab",
+   "title": "Градинарски работник",
+   "employer": "Друштво за трговија на големо и мало ТОП-ТРАДЕ ДОО увоз извоз Скопје",
+   "city": "Скопје - Карпош",
+   "country": "MK",
+   "url": "https://e-rabota.av.gov.mk/OglasSearch.aspx",
+   "hint": "Search for \"Градинарски работник\" in the occupation box",
+   "source": "erabota",
+   "source_name": "Employment Agency (e-rabota)",
+   "also_on": [],
+   "field": "crops",
+   "level": "manual",
+   "public": false,
+   "fit": 30,
+   "summary": "Garden worker needed in Skopje.",
+   "deadline": "2026-12-25",
+   "first_seen": "2026-12-23",
+   "last_seen": "2026-12-23",
+   "misses": 0,
+   "status": "open",
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "a0650bee9c8f",
@@ -249,10 +281,11 @@
    "summary": "General workers needed for dairy production expansion with regular salary, paid contributions, and organized transport.",
    "deadline": "2026-12-26",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "83bd812208f3",
@@ -272,10 +305,11 @@
    "summary": "Agronomist needed for agricultural company operations.",
    "deadline": "2027-01-01",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "0a741dbaf433",
@@ -295,10 +329,11 @@
    "summary": "Food technology engineer needed for food products trading and services.",
    "deadline": "2027-01-05",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "bffa294115dc",
@@ -318,10 +353,11 @@
    "summary": "Operate egg packing machine, control quality and classification, ensure proper labeling and packaging. Secondary education required.",
    "deadline": "2027-01-06",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "c5800005c568",
@@ -341,10 +377,11 @@
    "summary": "Senior irrigation engineer needed as a part-time local consultant for an agricultural modernization project.",
    "deadline": "2027-01-08",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "44af580e9a59",
@@ -364,10 +401,11 @@
    "summary": "Senior hydropower engineer needed as part-time local consultant for hydropower solutions and technical documentation review.",
    "deadline": "2027-01-08",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "d8b4905c2bb8",
@@ -387,10 +425,11 @@
    "summary": "Senior hydromechanical engineer needed as part-time local consultant focusing on hydro-mechanical systems and equipment.",
    "deadline": "2027-01-08",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "c5fdfd84a528",
@@ -411,9 +450,10 @@
    "deadline": "2027-01-20",
    "first_seen": "2026-12-22",
    "last_seen": "2026-12-22",
-   "misses": 0,
+   "misses": 1,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "51070de036d7",
@@ -433,10 +473,11 @@
    "summary": "Agricultural worker needed for apple production and field crops in Preljubishte-Jegunovce.",
    "deadline": "2027-01-24",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "930946abdc09",
@@ -456,10 +497,11 @@
    "summary": "Agricultural worker needed in Kavadarci.",
    "deadline": "2027-01-25",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "384d7d709e5c",
@@ -479,10 +521,11 @@
    "summary": "Agricultural technician needed in Kavadarci.",
    "deadline": "2027-01-25",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "356213cfdcfb",
@@ -502,10 +545,11 @@
    "summary": "Agricultural tractor driver needed in Kavadarci.",
    "deadline": "2027-01-25",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "71e048a0ad38",
@@ -525,10 +569,11 @@
    "summary": "Gardener wanted by a hospitality, tourism and services company in Skopje.",
    "deadline": "2027-01-27",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "2b51109861f1",
@@ -548,10 +593,11 @@
    "summary": "Farmer needed for agricultural production and services.",
    "deadline": "2027-01-29",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "4ab1a39532e2",
@@ -571,10 +617,11 @@
    "summary": "Agricultural technician wanted by Vittoria Fruit DOO.",
    "deadline": "2027-02-20",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "9a57201700da",
@@ -594,10 +641,11 @@
    "summary": "Agricultural tractor driver wanted by Vittoria Fruit DOO.",
    "deadline": "2027-02-20",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "869f4fb70cc1",
@@ -617,10 +665,11 @@
    "summary": "Agricultural tractor driver wanted by a production and wholesale trade company in Skopje.",
    "deadline": "2027-03-08",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "80a2a0eda6c5",
@@ -640,10 +689,11 @@
    "summary": "Agronomist engineer needed for agricultural production, trade and services company in Krushevica, Prilep.",
    "deadline": "2027-03-08",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "528d11d3182c",
@@ -663,10 +713,11 @@
    "summary": "Vineyard worker needed for vineyard operations.",
    "deadline": "2027-03-23",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "bdffdbaf6021",
@@ -686,10 +737,11 @@
    "summary": "Agricultural worker wanted by an individual farmer in Negorci, Gevgelija.",
    "deadline": "2027-04-15",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "a2cda845daca",
@@ -709,10 +761,11 @@
    "summary": "Vineyard worker wanted by a wine production company in Skopje.",
    "deadline": "2027-04-16",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "183926220edd",
@@ -732,10 +785,11 @@
    "summary": "Agricultural tractor driver wanted for an agricultural company in Gevgelija.",
    "deadline": "2027-04-20",
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "a564ef2f8e5d",
@@ -755,7 +809,31 @@
    "summary": "22 fixed-term posts until 31 Dec 2027 in several towns. 12 of them need a degree in agricultural or veterinary sciences; 3 of those need no experience.",
    "deadline": null,
    "first_seen": "2026-12-22",
-   "last_seen": "2026-12-22",
+   "last_seen": "2026-12-23",
+   "misses": 0,
+   "status": "open",
+   "closed_on": null,
+   "mailed": true
+  },
+  {
+   "id": "7ae7d0f82378",
+   "title": "Директор",
+   "employer": "САВЕТОДАВНА И СТРУЧНА СЛУЖБА ЧАЧАК",
+   "city": "Čačak",
+   "country": "RS",
+   "url": "https://nsz.gov.rs/filemanager/Files/PDF_Arhiva_poslova/2026/Poslovi%2C%201228.pdf",
+   "hint": "",
+   "source": "nsz_pdf",
+   "source_name": "NSZ weekly paper \"Poslovi\"",
+   "also_on": [],
+   "field": "general",
+   "level": "degree",
+   "public": false,
+   "fit": 90,
+   "summary": "Director position for a 4-year term at the Agricultural Advisory and Professional Service in Cacak, requiring a degree in agricultural sciences.",
+   "deadline": null,
+   "first_seen": "2026-12-23",
+   "last_seen": "2026-12-23",
    "misses": 0,
    "status": "open",
    "closed_on": null
@@ -784,6 +862,52 @@
    "closed_on": null
   },
   {
+   "id": "3dbe16ab1c12",
+   "title": "Радно место за правне послове",
+   "employer": "Министарство пољопривреде, шумарства и водопривреде",
+   "city": "Beograd",
+   "country": "RS",
+   "url": "https://nsz.gov.rs/filemanager/Files/PDF_Arhiva_poslova/2026/Poslovi%2C%201228.pdf",
+   "hint": "",
+   "source": "nsz_pdf",
+   "source_name": "NSZ weekly paper \"Poslovi\"",
+   "also_on": [],
+   "field": "general",
+   "level": "degree",
+   "public": false,
+   "fit": 38,
+   "summary": "Legal advisor position at the Ministry of Agriculture requiring law degree for drafting contracts and court submissions.",
+   "deadline": null,
+   "first_seen": "2026-12-23",
+   "last_seen": "2026-12-23",
+   "misses": 0,
+   "status": "open",
+   "closed_on": null
+  },
+  {
+   "id": "466d899829c4",
+   "title": "Радно место за управљање припремом интерних процедура, пројеката и међународну сарадњу",
+   "employer": "Управа за аграрна плаћања Министарствa пољопривреде, шумарства и водопривреде",
+   "city": "Beograd",
+   "country": "RS",
+   "url": "https://nsz.gov.rs/filemanager/Files/PDF_Arhiva_poslova/2026/Poslovi%2C%201228.pdf",
+   "hint": "",
+   "source": "nsz_pdf",
+   "source_name": "NSZ weekly paper \"Poslovi\"",
+   "also_on": [],
+   "field": "general",
+   "level": "degree",
+   "public": false,
+   "fit": 80,
+   "summary": "Independent advisor for project management, internal procedures and international cooperation at the Directorate for Agrarian Payments in Belgrade.",
+   "deadline": null,
+   "first_seen": "2026-12-23",
+   "last_seen": "2026-12-23",
+   "misses": 0,
+   "status": "open",
+   "closed_on": null
+  },
+  {
    "id": "dfac821384da",
    "title": "сарадник у настави",
    "employer": "Шумарски факултет Београд",
@@ -805,9 +929,102 @@
    "misses": 0,
    "status": "open",
    "closed_on": null
+  },
+  {
+   "id": "f736e2fea8ed",
+   "title": "Продавач/ка - Касиер/ка - Расадник",
+   "employer": "ДТ Стокомак ДОО",
+   "city": "Скопје",
+   "country": "MK",
+   "url": "https://kariera.mk/job/q7AmRfk1jEW8S_9nBuG54g/prodavach-ka-kasier-ka-rasadnik",
+   "hint": "",
+   "source": "kariera",
+   "source_name": "Kariera.mk",
+   "also_on": [],
+   "field": "crops",
+   "level": "technical",
+   "public": false,
+   "fit": 45,
+   "summary": "Seller and cashier needed for a plant nursery department.",
+   "deadline": "2026-12-22",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22",
+   "misses": 1,
+   "status": "closed",
+   "closed_on": "2026-12-23"
   }
  ],
  "sources": [
+  {
+   "id": "erabota",
+   "name": "Employment Agency (e-rabota)",
+   "country": "MK",
+   "status": "ok",
+   "note": "",
+   "seen": 19,
+   "kept": 19,
+   "url": "https://e-rabota.av.gov.mk/OglasSearch.aspx"
+  },
+  {
+   "id": "kariera",
+   "name": "Kariera.mk",
+   "country": "MK",
+   "status": "ok",
+   "note": "",
+   "seen": 232,
+   "kept": 1,
+   "url": "https://kariera.mk/"
+  },
+  {
+   "id": "vrabotuvanje",
+   "name": "Vrabotuvanje.com",
+   "country": "MK",
+   "status": "ok",
+   "note": "",
+   "seen": 114,
+   "kept": 1,
+   "url": "https://www.vrabotuvanje.com.mk/rabotni-mesta"
+  },
+  {
+   "id": "mzsv",
+   "name": "Ministry of Agriculture (MK)",
+   "country": "MK",
+   "status": "ok",
+   "note": "",
+   "seen": 6,
+   "kept": 6,
+   "url": "https://www.mzsv.gov.mk/mk-MK/odnosi-so-javnost/javni-oglasi"
+  },
+  {
+   "id": "najdirabota",
+   "name": "NajdiRabota",
+   "country": "MK",
+   "status": "ok",
+   "note": "",
+   "seen": 43,
+   "kept": 0,
+   "url": "https://www.najdirabota.com.mk/"
+  },
+  {
+   "id": "vrabotise",
+   "name": "Vraboti.se",
+   "country": "MK",
+   "status": "ok",
+   "note": "",
+   "seen": 21,
+   "kept": 0,
+   "url": "https://vraboti.se/"
+  },
+  {
+   "id": "pazar3",
+   "name": "Pazar3 agriculture jobs",
+   "country": "MK",
+   "status": "ok",
+   "note": "",
+   "seen": 45,
+   "kept": 29,
+   "url": "https://www.pazar3.mk/ads/jobs-business/work/agriculture"
+  },
   {
    "id": "aprz",
    "name": "National Extension Agency (APRZ)",
@@ -834,7 +1051,7 @@
    "country": "MK",
    "status": "ok",
    "note": "",
-   "seen": 24,
+   "seen": 25,
    "kept": 1,
    "url": "https://apliciraj.mk/oglasi/kategorija/zemjodelstvo-sumarstvo-i-hortikultura/"
   },
@@ -857,86 +1074,6 @@
    "seen": 20,
    "kept": 0,
    "url": "https://mcms.mk/mk/vesti-i-javnost/oglasi.html"
-  },
-  {
-   "id": "inbox",
-   "name": "Alerts in your inbox (LinkedIn, Facebook, Reklama5...)",
-   "country": "",
-   "status": "empty",
-   "note": "no alert e-mails in the last 3 days",
-   "seen": 0,
-   "kept": 0,
-   "url": ""
-  },
-  {
-   "id": "erabota",
-   "name": "Employment Agency (e-rabota)",
-   "country": "MK",
-   "status": "ok",
-   "note": "",
-   "seen": 17,
-   "kept": 17,
-   "url": "https://e-rabota.av.gov.mk/OglasSearch.aspx"
-  },
-  {
-   "id": "kariera",
-   "name": "Kariera.mk",
-   "country": "MK",
-   "status": "ok",
-   "note": "",
-   "seen": 227,
-   "kept": 2,
-   "url": "https://kariera.mk/"
-  },
-  {
-   "id": "vrabotuvanje",
-   "name": "Vrabotuvanje.com",
-   "country": "MK",
-   "status": "ok",
-   "note": "",
-   "seen": 104,
-   "kept": 2,
-   "url": "https://www.vrabotuvanje.com.mk/rabotni-mesta"
-  },
-  {
-   "id": "mzsv",
-   "name": "Ministry of Agriculture (MK)",
-   "country": "MK",
-   "status": "ok",
-   "note": "",
-   "seen": 6,
-   "kept": 6,
-   "url": "https://www.mzsv.gov.mk/mk-MK/odnosi-so-javnost/javni-oglasi"
-  },
-  {
-   "id": "najdirabota",
-   "name": "NajdiRabota",
-   "country": "MK",
-   "status": "ok",
-   "note": "",
-   "seen": 45,
-   "kept": 0,
-   "url": "https://www.najdirabota.com.mk/"
-  },
-  {
-   "id": "vrabotise",
-   "name": "Vraboti.se",
-   "country": "MK",
-   "status": "ok",
-   "note": "",
-   "seen": 21,
-   "kept": 0,
-   "url": "https://vraboti.se/"
-  },
-  {
-   "id": "pazar3",
-   "name": "Pazar3 agriculture jobs",
-   "country": "MK",
-   "status": "ok",
-   "note": "",
-   "seen": 45,
-   "kept": 29,
-   "url": "https://www.pazar3.mk/ads/jobs-business/work/agriculture"
   },
   {
    "id": "javnaadm",
@@ -974,7 +1111,7 @@
    "country": "MK",
    "status": "ok",
    "note": "",
-   "seen": 1,
+   "seen": 2,
    "kept": 0,
    "url": "https://zemjodelie.mk/category/oglasi/"
   },
@@ -994,8 +1131,8 @@
    "country": "RS",
    "status": "ok",
    "note": "",
-   "seen": 8,
-   "kept": 4,
+   "seen": 14,
+   "kept": 7,
    "url": "https://nsz.gov.rs/sadrzaj/pdf-arhiva-poslova/4108"
   },
   {
@@ -1014,7 +1151,7 @@
    "country": "RS",
    "status": "ok",
    "note": "",
-   "seen": 62,
+   "seen": 63,
    "kept": 0,
    "url": "https://www.poslovi.rs/category/poljoprivreda-i-sumarstvo"
   },
@@ -1045,7 +1182,7 @@
    "status": "ok",
    "note": "",
    "seen": 45,
-   "kept": 32,
+   "kept": 31,
    "url": "https://oglasiposao.in.rs/kategorija-posla/poljoprivreda/"
   },
   {
@@ -1057,6 +1194,16 @@
    "seen": 0,
    "kept": 0,
    "url": "https://karijera.agromarket.rs/"
+  },
+  {
+   "id": "inbox",
+   "name": "Alerts in your inbox (LinkedIn, Facebook, Reklama5...)",
+   "country": "",
+   "status": "empty",
+   "note": "no alert e-mails in the last 3 days",
+   "seen": 0,
+   "kept": 0,
+   "url": ""
   }
  ],
  "by_hand": [
@@ -1194,6 +1341,10 @@
   "f48e188377ea": "2026-12-22",
   "327aecdcba94": "2026-12-22",
   "5a79b8c89a46": "2026-12-22",
-  "163d353ef8ed": "2026-12-22"
+  "163d353ef8ed": "2026-12-22",
+  "9480a3514a02": "2026-12-23",
+  "c8f836628a89": "2026-12-23",
+  "011d4ea7bd93": "2026-12-23",
+  "994ebe3f2403": "2026-12-23"
  }
 }
