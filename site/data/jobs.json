@@ -1198,8 +1198,8 @@
    "first_seen": "2026-12-25",
    "last_seen": "2026-12-25",
    "misses": 0,
-   "status": "open",
-   "closed_on": null,
+   "status": "closed",
+   "closed_on": "2026-12-25",
    "mailed": true
   },
   {
