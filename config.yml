@@ -160,8 +160,9 @@ sources:
     name: MCMS (NGO)
     country: MK
     type: links
-    link: 'mcms\.mk/mk/vesti-i-javnost/oglasi/\d+-[^/]+'
-    urls: [https://mcms.mk/mk/vesti-i-javnost/oglasi.html]
+    must: 'повик за (ангаж|избор)|оглас|конкурс|вработ'
+    link: 'mcms\.mk/(?!en/|povici|mk/)[a-z0-9-]{25,}/?$'
+    urls: [https://mcms.mk/povici-i-oglasi/]
   - id: javnaadm
     name: Javna Administracija
     country: MK
@@ -183,9 +184,9 @@ sources:
     name: EU Delegation Skopje
     country: MK
     type: links
-    link: 'eeas\.europa\.eu/.+'
-    must: 'vacanc|assistant|expert|adviser|оглас'
-    urls: [https://www.eeas.europa.eu/delegations/north-macedonia_mk]
+    link: 'eeas\.europa\.eu/.+vacanc|eeas\.europa\.eu/delegations/north-macedonia/.+'
+    must: 'macedonia|skopje'
+    urls: [https://www.eeas.europa.eu/eeas/vacancies_en]
   - id: zemjodelie
     name: Zemjodelie.mk
     country: MK
@@ -195,6 +196,7 @@ sources:
     urls: [https://zemjodelie.mk/category/oglasi/]
 
   - id: nff
+    max_age: 45
     name: National Farmers' Federation
     country: MK
     type: links
@@ -206,6 +208,7 @@ sources:
     link: 'nff\.org\.mk/20\d\d/\d\d/\d\d/'
     urls: [https://nff.org.mk/category/nff-oglasi/]
   - id: sumi
+    max_age: 21
     name: National Forests
     country: MK
     type: links
@@ -255,6 +258,7 @@ sources:
     link: 'civicamobilitas\.mk/oglasi/[^/?#]+'
     urls: [https://civicamobilitas.mk/oglasi/]
   - id: milieukontakt
+    max_age: 30
     name: Environment NGOs (feeds)
     country: MK
     type: rss
@@ -265,13 +269,6 @@ sources:
     type: links
     link: 'barajrabota\.mk/job/[^/?#]+'
     urls: [https://barajrabota.mk/jobs]
-  - id: esi
-    name: ESI recruitment agency
-    country: MK
-    type: links
-    render: true
-    link: 'esi\.mk/mk/(ad|ads|oglas|job)[^/?#]*/[^?#]+'
-    urls: [https://www.esi.mk/mk/Ads]
   - id: kumanovo
     name: Kumanovo News classifieds
     country: MK
@@ -370,6 +367,7 @@ by_hand:
   - {name: Facebook posts, country: RS, url: 'https://www.facebook.com/search/posts/?q=potreban%20agronom'}
   - {name: BUM.mk farmers' classifieds, country: MK, url: 'https://bum.mk/'}
   - {name: Zemjodelie.mk Viber group, country: MK, url: 'https://zemjodelie.mk/2026/07/13/viber-grupa-zemjodelie-oglasi/'}
+  - {name: ESI recruitment agency, country: MK, url: 'https://www.esi.mk/mk/Ads'}
   - {name: Agrotim, country: MK, url: 'https://agrotim.mk/'}
   - {name: Jooble, country: MK, url: 'https://mk.jooble.org/'}
   - {name: Reklama5, country: MK, url: 'https://reklama5.mk/'}

@@ -25,9 +25,9 @@ including the hidden `.github` folder. (A private repository needs a paid plan f
 Never write any of these into a file. Tip: use a separate Gmail account just for this, because the app password
 can open the whole mailbox.
 
-**4. First run.** Actions > Daily job search > Run workflow. After that it runs every day at 04:23 UTC
-(05:23 in winter, 06:23 in summer). GitHub can start it late or skip it, so there are two backup times
-(05:47 and 08:17 UTC) that only do something if the day's e-mail has not been sent.
+**4. First run.** Actions > Daily job search > Run workflow. After that it works by itself: one run every
+morning after 05:00 (always sends an e-mail) and a check after 16:00 (sends an e-mail only if something new appeared).
+GitHub often starts planned runs hours late, so several are planned and the app uses the first one that works.
 
 **5. LinkedIn, Facebook, Reklama5, Halo Oglasi and the rest of the web.** These do not allow programs to read them,
 so the project reads the alerts they send you. Send all of them to the `MAIL_USER` mailbox:

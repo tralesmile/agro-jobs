@@ -1,4 +1,5 @@
 """Asks Gemini to sort the new ads. Without a key, the keyword rules do the work alone."""
+import datetime as dt
 import json
 import os
 import time
@@ -17,7 +18,8 @@ RULES = """You sort job ads for one person. Their profile:
 {profile}
 
 For each ad below return one object.
-- is_job: true only if an employer offers work now. False for people seeking work, goods for sale, news, results of finished calls.
+- is_job: true only if an employer offers work now. Today is {today}: false if the time to apply is already over
+  (for example 'apply within 3 days' in a text placed a week ago) or the text only announces results. False for people seeking work, goods for sale, news, results of finished calls.
 - agri: true if the job is connected with agriculture in any way: crops, livestock, veterinary, food production, forestry,
   farm machinery, rural development, or any job at an agricultural employer.
 - title, employer, city: copied from the ad, in its own language. Empty string if the ad does not say. Never guess.
@@ -33,7 +35,7 @@ class Gemini:
     def __init__(self, profile):
         self.key = os.getenv('GEMINI_API_KEY')
         self.h = {'x-goog-api-key': self.key or '', 'Content-Type': 'application/json'}
-        self.prompt = RULES.format(profile=profile)
+        self.prompt = RULES.format(profile=profile, today=dt.date.today().isoformat())
         self.model = os.getenv('GEMINI_MODEL') or None
 
     def pick_model(self):
@@ -53,7 +55,7 @@ class Gemini:
         out = {}
         for i in range(0, len(ads), 12):
             part = ads[i:i + 12]
-            body = '\n\n'.join(f'<ad n="{i + k}">\n{a["title"]}\n{a.get("employer", "")}\n{a.get("text", "")[:2500]}\n</ad>' for k, a in enumerate(part))
+            body = '\n\n'.join(f'<ad n="{i + k}">\n{a["title"]}\n{a.get("employer", "")}\nPlaced: {a.get("posted") or "unknown"}\n{a.get("text", "")[:2500]}\n</ad>' for k, a in enumerate(part))
             for row in self._call(body):
                 if isinstance(row.get('n'), int) and i <= row['n'] < i + len(part):
                     out[row['n']] = row

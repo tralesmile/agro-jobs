@@ -302,3 +302,11 @@ def test_local_news():
 def test_farm_firms():
     assert T.farm_employer('Винарија Тиквеш АД') and T.farm_employer('Витаминка АД Прилеп') and not T.farm_employer('Лидл Северна Македонија')
     assert T.field_of('Одгледувач на канабис') == 'crops' and T.field_of('Продавачка во гарден центар') == 'crops' and T.field_of('Организатор') is None
+
+
+def test_history_and_twins():
+    assert T.old_call('ЈАВЕН ОГЛАС бр. 02/2018', 2026) and not T.old_call('ЈАВЕН ОГЛАС бр. 04/2026', 2026) and not T.old_call('Агроном', 2026)
+    a = ad('Администратор во оддел за овошје и зеленчук', emp='')
+    b = ad('Администратор во оддел за овошје и зеленчук', sid='b', url='https://b.mk/7', emp='Фирма ЛС')
+    jobs, new, _ = M.update({'jobs': []}, [a, b], OK, '2026-12-22')
+    assert len(jobs) == 1 and jobs[0]['also_on'][0]['url'] == 'https://b.mk/7'

@@ -56,6 +56,9 @@ def collect(cfg, web):
         kept = 0
         for a in ads:
             blob = f'{a["title"]} {a.get("employer", "")} {a.get("text", "")}'
+            if s.get('max_age') and not a.get('deadline'):    # public calls without a deadline count only while they are fresh
+                if not a.get('posted') or (dt.date.today() - dt.date.fromisoformat(a['posted'])).days > s['max_age']:
+                    continue
             if s.get('classifieds'):                   # people write anything here, so only the title counts
                 if T.is_offer(a['title']) or not T.field_of(a['title']):
                     continue
@@ -108,7 +111,7 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
     skip = dict(old.get('skipped', {}))               # ads already judged as not relevant
     fresh, touched, unscored = [], set(), []
     oldest = (dt.date.fromisoformat(today) - dt.timedelta(days=cfg.get('max_age_days', 60))).isoformat()
-    too_old = lambda a: not a.get('deadline') and bool(a.get('posted')) and a['posted'] < oldest
+    too_old = lambda a: T.old_call(a['title'], int(today[:4])) or not a.get('deadline') and bool(a.get('posted')) and a['posted'] < oldest
     for a in found:
         i = job_id(a)
         if i in touched or i in skip:
@@ -153,6 +156,7 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
             skip[j['id']] = today
 
     index = {k: j for j in jobs.values() if j['status'] == 'open' and (k := same_job(j))}
+    by_title = {f'{j["country"]}|{" ".join(T.latin(j["title"]).split())}|{T.latin(j["city"])[:5]}': j for j in jobs.values() if j['status'] == 'open' and j['city'] and len(j['title'].split()) >= 5}
     new = []
     for n, a in enumerate(fresh):
         j, v = to_job(a, today), verdicts.get(n)
@@ -179,6 +183,10 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
         k = same_job(j)
         if a.get('classified') and any(x['source'] == j['source'] and T.latin(x['title']) == T.latin(j['title']) and x['city'] == j['city'] for x in new):
             continue                                   # the same classified ad placed twice
+        words = T.latin(j['title']).split()
+        k2 = f'{j["country"]}|{" ".join(words)}|{T.latin(j["city"])[:5]}' if len(words) >= 5 and j['city'] else None
+        if k2 and k2 in by_title and by_title[k2]['source'] != j['source'] and not (by_title[k2]['employer'] and j['employer'] and k and same_job(by_title[k2]) and len(words) < 7):
+            k, index[k or k2] = k or k2, by_title[k2]
         if k and k in index and index[k]['source'] != j['source']:
             twin = index[k]
             if all(x['url'] != j['url'] for x in twin['also_on']):
@@ -187,6 +195,8 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
             continue
         if k:
             index[k] = j
+        if k2:
+            by_title[k2] = j
         jobs[j['id']] = j
         new.append(j)
 

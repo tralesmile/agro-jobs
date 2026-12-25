@@ -90,6 +90,12 @@ def _mk(y, m, d):
         return None
 
 
+def old_call(title, year):
+    """'Јавен оглас бр. 02/2018' is history, whatever the page around it says."""
+    years = [int(y) for y in re.findall(r'\b\d{1,3} ?[/-] ?(20\d\d)\b', title or '')]
+    return bool(years) and max(years) < year
+
+
 def deadline_in(s):
     """First date that follows a deadline word, else None."""
     t = latin(s)
