@@ -47,6 +47,8 @@ class Web:
     def _judge(status, body):
         if status in (401, 403, 429) or 'Attention Required! | Cloudflare' in body[:3000] or 'Just a moment...' in body[:3000]:
             raise Refused(f'the site refuses automated visits (HTTP {status})')
+        if 'One moment, please' in body[:3000]:
+            raise Refused('the site shows a robot check')
         if status >= 400:
             raise RuntimeError(f'HTTP {status}')
 

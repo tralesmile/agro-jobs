@@ -251,6 +251,7 @@ def test_mail_goes_to_everyone_and_only_for_macedonia(monkeypatch, tmp_path):
     assert sent[0]['Subject'] == '1 new agriculture job' and 'Srbija' not in body and 'SerbianSite' not in body and '1 ads are open right now in Macedonia' in body
     assert len(json.loads((tmp_path / 'jobs.json').read_text())['jobs']) == 2      # the page keeps both countries
     monkeypatch.setenv('RUN_BY', 'schedule')
+    monkeypatch.setattr(main_mod, 'due', lambda old: 'evening')
     main_mod.main()
     assert len(sent) == 3                              # a backup run does not repeat the e-mail
     monkeypatch.setenv('RUN_BY', 'workflow_dispatch')
@@ -275,3 +276,29 @@ def test_short_deadline():
     s = T.short_deadline('изнесува 3 работни денови сметано од денот на објавувањето на огласот')
     assert '3 working days' in s
     assert T.short_deadline('пробна работа 30 дена') == ''
+
+
+def test_when_a_run_is_due():
+    import datetime as dt
+    at = lambda h: dt.datetime(2026, 12, 25, h)
+    assert M.due({}, at(4)) is None and M.due({}, at(6)) == 'morning' and M.due({'mailed_on': '2026-12-24'}, at(12)) == 'morning'
+    done = {'mailed_on': '2026-12-25'}
+    assert M.due(done, at(12)) is None and M.due(done, at(17)) == 'evening' and M.due({**done, 'evening_on': '2026-12-25'}, at(20)) is None
+
+
+def test_local_news():
+    import datetime as dt
+    from email.utils import format_datetime
+    day = lambda n: format_datetime(dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=n))
+    item = lambda t, n, u: f'<item><title>{t}</title><link>https://s.mk/{u}</link><pubDate>{day(n)}</pubDate><description>Опис</description></item>'
+    xml = '<rss><channel>' + item('ФИРМА ОД СТРУМИЦА ВРАБОТУВА АГРОНОМ', 2, 1) + item('Маркет вработува касиер', 1, 2) + item('Фирма вработува агроном', 90, 3) + item('Законот за вработување е донесен', 1, 4) + '</channel></rss>'
+
+    class W:
+        def get(self, u): return xml
+    ads = S.news({'sites': ['s.mk'], 'terms': ['вработува']}, W())
+    assert [(a['url'][-1], a['title_agri']) for a in ads] == [('1', True), ('2', False)]
+
+
+def test_farm_firms():
+    assert T.farm_employer('Винарија Тиквеш АД') and T.farm_employer('Витаминка АД Прилеп') and not T.farm_employer('Лидл Северна Македонија')
+    assert T.field_of('Одгледувач на канабис') == 'crops' and T.field_of('Продавачка во гарден центар') == 'crops' and T.field_of('Организатор') is None

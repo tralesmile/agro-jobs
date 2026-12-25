@@ -7,6 +7,7 @@ import os
 import re
 import sys
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import yaml
 
@@ -59,13 +60,13 @@ def collect(cfg, web):
                 if T.is_offer(a['title']) or not T.field_of(a['title']):
                     continue
                 a['classified'] = True
-            if T.is_seeking(a['title']) or not (s.get('all_agri') or T.field_of(blob)):
+            if T.is_seeking(a['title']) or not (s.get('all_agri') or T.field_of(blob) or T.farm_employer(f'{a["title"]} {a.get("employer", "")}')):
                 continue
-            a.update(card=f'{a["title"]} {a.get("text", "")}'[:600], sid=s['id'], sname=s['name'], country=s['country'] or guess_country(a['url']), public=bool(s.get('public_sector')))
+            a.update(card=f'{a["title"]} {a.get("text", "")}'[:600], sid=s['id'], sname=s['name'] + (f' ({a["via"]})' if a.get('via') else ''), country=s['country'] or guess_country(a['url']), public=bool(s.get('public_sector')))
             found.append(a)
             kept += 1
         health.append(dict(id=s['id'], name=s['name'], country=s['country'], status=status, note=note, seen=len(ads), kept=kept,
-                           url=s['urls'][0] if s['id'] != 'alerts' else ''))
+                           url=s.get('urls', [''])[0] if s['id'] != 'alerts' else ''))
     if os.getenv('MAIL_USER') and os.getenv('MAIL_APP_PASSWORD'):
         try:
             ads = [a for a in inbox.read() if a['sid'] != 'facebook' or T.field_of(a['text'])]
@@ -126,7 +127,7 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
             fresh.append(a)
 
     if detail:
-        for a in [x for x in fresh + [a for _, a in unscored] if len(x.get('text', '')) < 1500 and x['sid'] not in ('erabota', 'nsz', 'nsz_pdf', 'linkedin', 'facebook', 'reklama5', 'kp', 'jooble')][:cfg.get('max_detail_pages', 60)]:
+        for a in [x for x in fresh + [a for _, a in unscored] if len(x.get('text', '')) < 1500 and x['sid'] not in ('erabota', 'nsz', 'nsz_pdf', 'news', 'linkedin', 'facebook', 'reklama5', 'kp', 'jooble')][:cfg.get('max_detail_pages', 60)]:
             try:
                 body, dl, placed = detail(a['url'])
                 a['posted'] = placed or a.get('posted')
@@ -168,6 +169,8 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
             j['deadline'] = j['deadline'] or T.any_date(v.get('deadline') or '')
             j.update(field=v['field'] if v.get('field') in gemini.FIELDS else j['field'], level=v['level'] if v.get('level') in gemini.LEVELS else j['level'],
                      fit=max(0, min(100, int(v.get('fit') or 0))), summary=T.no_contacts(T.clean(v.get('summary'), 260)))
+        elif a.get('title_agri') is False:
+            continue                                   # a news story that only Gemini can judge; tried again tomorrow
         elif a.get('from_pdf'):
             continue                                   # a raw piece of PDF is not readable without Gemini
         if j['deadline'] and j['deadline'] < today:
@@ -194,7 +197,7 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
             if j['last_seen'] == today and j['deadline'] and j['deadline'] >= today:
                 j.update(status='open', closed_on=None)       # the employer extended the deadline
             continue
-        listed = j['source'] in good and j['source'] != 'nsz_pdf'
+        listed = j['source'] in good and j['source'] not in ('nsz_pdf', 'news')
         if listed and j['last_seen'] != today:
             j['misses'] += 1
         gone = listed and j['misses'] >= MISSES and not (j['deadline'] and j['also_on'])
@@ -208,6 +211,22 @@ def update(old, found, health, today, sort=None, detail=None, cfg=None):
     return keep, new, skip
 
 
+def mine_only(j, cfg):
+    return j['country'] in (cfg.get('email_countries') or ['MK', 'RS']) and not j.get('mailed')
+
+
+def due(old, now=None):
+    """GitHub starts scheduled runs hours late or not at all, so many are planned and this decides which one works.
+    'morning' from 05:00 Skopje time, 'evening' from 16:00, each once a day."""
+    now = now or dt.datetime.now(ZoneInfo('Europe/Skopje'))
+    today = now.date().isoformat()
+    if now.hour >= 5 and old.get('mailed_on') != today:
+        return 'morning'
+    if now.hour >= 16 and old.get('evening_on') != today:
+        return 'evening'
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--no-email', action='store_true')
@@ -217,10 +236,14 @@ def main():
     if opt.only:
         cfg['sources'] = [s for s in cfg['sources'] if s['id'] in opt.only.split(',')]
     old = json.loads(DATA.read_text('utf8')) if DATA.exists() else {'jobs': []}
-    today = dt.date.today().isoformat()
-    if os.getenv('RUN_BY') == 'schedule' and old.get('mailed_on') == today:
-        print('today\'s e-mail was already sent, so this backup run has nothing to do')
-        return
+    today = dt.datetime.now(ZoneInfo('Europe/Skopje')).date().isoformat()
+    evening = False
+    if os.getenv('RUN_BY') == 'schedule':
+        slot = due(old)
+        if not slot:
+            print('nothing is due now')
+            return
+        evening = slot == 'evening'
     web, extra = Web(), []
     try:
         found, health = collect(cfg, web)
@@ -240,12 +263,18 @@ def main():
     if opt.only:                                       # keep the other sources' status
         ids = {h['id'] for h in health}
         health += [h for h in old.get('sources', []) if h['id'] not in ids]
-    out = dict(updated=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'), mailed_on=old.get('mailed_on', ''), jobs=jobs, sources=health,
+    out = dict(updated=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'), mailed_on=old.get('mailed_on', ''), evening_on=old.get('evening_on', ''), jobs=jobs, sources=health,
                by_hand=cfg['by_hand'], skipped=skip)
     save = lambda: DATA.write_text(json.dumps(out, ensure_ascii=False, indent=1), 'utf8')
     save()
     opened = [j for j in jobs if j['status'] == 'open']
     print(f'{len(new)} new, {len(opened)} open, {len(jobs) - len(opened)} closed')
+    if evening:
+        out['evening_on'] = today
+        save()
+        if not any(mine_only(j, cfg) for j in opened):
+            print('nothing new this evening, so no second e-mail')
+            return
     if opt.no_email or not (os.getenv('MAIL_USER') and os.getenv('MAIL_APP_PASSWORD')):
         print('e-mail skipped')
         return
@@ -263,6 +292,8 @@ def main():
         for j in unsent:
             j['mailed'] = True
         out['mailed_on'] = today
+        if dt.datetime.now(ZoneInfo('Europe/Skopje')).hour >= 16:
+            out['evening_on'] = today
         save()
     except Exception as x:
         print(f'::error::The e-mail could not be sent ({type(x).__name__}). Check MAIL_USER and MAIL_APP_PASSWORD.')

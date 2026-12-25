@@ -5,7 +5,8 @@ import io
 import os
 import re
 import zipfile
-from urllib.parse import urljoin, urldefrag, urlsplit, parse_qs, unquote
+from email.utils import parsedate_to_datetime
+from urllib.parse import urljoin, urldefrag, urlsplit, parse_qs, unquote, quote
 
 from bs4 import BeautifulSoup
 
@@ -15,7 +16,7 @@ GENERIC = re.compile(r'^(pogledni|poglednete|procitaj|prochitaj|detal|poveke|vid
 
 
 def read(src, web):
-    return {'links': links, 'cards': cards, 'erabota': erabota, 'pdf': pdf, 'rss': rss}[src['type']](src, web)
+    return {'links': links, 'cards': cards, 'erabota': erabota, 'pdf': pdf, 'rss': rss, 'news': news}[src['type']](src, web)
 
 
 def html_links(src, url, html):
@@ -24,6 +25,7 @@ def html_links(src, url, html):
         url = urljoin(url, soup.base['href'])
     for t in soup(['script', 'style', 'noscript', 'nav', 'footer']):
         t.decompose()
+    skip = re.compile(src['not'], re.I) if src.get('not') else None
     rx, must = re.compile(src['link'], re.I), re.compile(src['must'], re.I) if src.get('must') else None
 
     def target(a):
@@ -52,6 +54,8 @@ def html_links(src, url, html):
         body = T.clean(box.get_text(' | '), 1500)
         if not title or len(title) < 3 or (must and not must.search(title + ' ' + body)):
             continue
+        if skip and skip.search(title):
+            continue
         if 'oglasot e zavrsen' in T.latin(body) or 'oglas je istekao' in T.latin(body):
             continue
         if src.get('title'):                          # files often have no better name than 'Оглас'
@@ -64,6 +68,9 @@ def html_links(src, url, html):
 
 def uploaded(url, today):
     """WordPress keeps files under /uploads/2026/12/; take the last day of that month, but not later than today."""
+    m = re.search(r'/(20\d\d)/(\d\d)/(\d\d)/', url)
+    if m:
+        return min('-'.join(m.groups()), today)
     m = re.search(r'/uploads/(20\d\d)/(\d\d)/', url)
     if not m or not 1 <= int(m[2]) <= 12:
         return None
@@ -98,7 +105,7 @@ def links(src, web):
     if src.get('classifieds') or src.get('dated'):
         today, last = dt.date.today().isoformat(), None
         for a in ads:
-            a['posted'] = uploaded(a['url'], today) or T.posted_in(a['text'], today, last if src.get('newest_first') else None)
+            a['posted'] = uploaded(a['url'], today) or T.posted_in(a['text'], today, last if src.get('newest_first') else None) or T.any_date(a['text'])
             last = a['posted'] or last
     return ads
 
@@ -243,15 +250,48 @@ def parse_feed(xml):
         if urlsplit(url).netloc.endswith('google.com'):          # Google Alerts wraps the real address
             url = parse_qs(urlsplit(url).query).get('url', [url])[0]
         strip = lambda t: T.clean(BeautifulSoup(t.get_text(), 'lxml').get_text(' ')) if t else ''
-        body = strip(it.find(['description', 'content', 'summary']))
+        body = max((strip(t) for t in it.find_all(['description', 'encoded', 'content', 'summary'])), key=len, default='')
+        when = it.find(['pubDate', 'published', 'updated'])
+        try:
+            when = (parsedate_to_datetime(when.get_text(strip=True)).date().isoformat() if when.name == 'pubDate' else when.get_text(strip=True)[:10]) if when else None
+        except (TypeError, ValueError):
+            when = None
         if url.startswith('http'):
             out.append(dict(title=T.clean(strip(it.find('title')), 160), employer='', url=url,
-                            deadline=T.deadline_in(body), text=T.clean(body, 1500)))
+                            deadline=T.deadline_in(body), text=T.clean(body, 3000), posted=when))
     return out
 
 
 def rss(src, web):
     return [a for u in src['urls'] for a in parse_feed(web.get(u))]
+
+
+_HIRES = re.compile(r"vrabotuva(at)?\b|oglas za (vrabot|rabot)|potreb(en|na|ni|no)\b|(se )?bara(at)?\b.{0,40}(rabotni|agronom|inzener|tehnolog|veterin|berac|voza|lice)|rabotn[oia]\w* (mest|pozici)|sezonsk\w* rabotni|povik za (angaz|ekspert|izbor)")
+
+
+def news(src, web):
+    """Local news sites print job ads of small firms that appear nowhere else. WordPress offers every search as a feed."""
+    today, seen, failed = dt.date.today().isoformat(), {}, []
+    oldest = (dt.date.today() - dt.timedelta(days=src.get('max_age', 21))).isoformat()
+    for site in src['sites']:
+        for term in src['terms']:
+            url = f'https://{site}/?s={quote(term)}&feed=rss2'
+            try:
+                xml = web.get(url)
+            except Exception as x:
+                failed.append(f'{site}: {T.clean(str(x), 40)}')
+                break
+            for ad in parse_feed(xml):
+                if not ad.get('posted') or ad['posted'] < oldest or not _HIRES.search(T.latin(ad['title'])):
+                    continue
+                ad['title_agri'] = bool(T.field_of(ad['title']) or T.farm_employer(ad['title']))
+                ad['via'] = site
+                seen.setdefault(ad['url'], ad)
+    if failed:
+        print('   news sites not read today:', '; '.join(failed), flush=True)
+    if len(failed) == len(src['sites']):
+        raise RuntimeError('none of the news sites answered')
+    return list(seen.values())
 
 
 def detail(web, url):

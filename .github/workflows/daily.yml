@@ -2,9 +2,11 @@ name: Daily job search
 
 on:
   schedule:
-    - cron: '23 4 * * *'        # 04:23 UTC = 05:23 in Skopje and Belgrade in winter, 06:23 in summer
-    - cron: '47 5 * * *'        # backups: GitHub sometimes skips a run. They do nothing if today's e-mail was sent
-    - cron: '17 8 * * *'
+    # GitHub often starts these hours late or skips them, so there are many.
+    # The app itself decides: one morning run (from 05:00 Skopje time) and one evening check (from 16:00).
+    - cron: '13 21,22,23 * * *'
+    - cron: '43 0,1,2,3,4,5,7,9 * * *'
+    - cron: '27 11,13,15,17,19 * * *'
   workflow_dispatch:            # the "Run workflow" button
     inputs:
       only: { description: 'Only these source ids, comma-separated (for testing, sends no e-mail)', required: false, default: '' }
@@ -30,19 +32,31 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Is anything due?
+        id: due
+        run: |
+          if [ "${{ github.event_name }}" != schedule ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; exit; fi
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import datetime as dt, json
+          from zoneinfo import ZoneInfo
+          d, n = json.load(open('site/data/jobs.json')), dt.datetime.now(ZoneInfo('Europe/Skopje'))
+          t = n.date().isoformat()
+          print('go=' + ('yes' if (n.hour >= 5 and d.get('mailed_on') != t) or (n.hour >= 16 and d.get('evening_on') != t) else 'no'))
+          PY
       - uses: actions/configure-pages@v5
         id: pages
+        if: steps.due.outputs.go == 'yes'
         continue-on-error: true   # the search and the e-mail also work before Pages is switched on
       - uses: actions/setup-python@v5
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.due.outputs.go == 'yes'
         with: { python-version: '3.12', cache: pip }
       - name: Install
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.due.outputs.go == 'yes'
         run: |
           pip install -q -r requirements.txt
           playwright install --with-deps chromium
       - name: Find jobs and send the e-mail
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.due.outputs.go == 'yes'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
@@ -57,7 +71,7 @@ jobs:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: python -m collector.main ${ONLY:+--no-email --only "$ONLY"}
       - name: Save today's data
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.due.outputs.go == 'yes'
         run: |
           git config user.name "agro-jobs"
           git config user.email "agro-jobs@users.noreply.github.com"
@@ -65,9 +79,11 @@ jobs:
           git diff --cached --quiet || git commit -m "Jobs $(date -u +%F)"
           git pull --rebase -q && git push
       - uses: actions/upload-pages-artifact@v3
+        if: steps.due.outputs.go == 'yes'
         with: { path: site }
       - uses: actions/deploy-pages@v4
         id: deploy
+        if: steps.due.outputs.go == 'yes'
       - name: Report a failed e-mail
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.due.outputs.go == 'yes'
         run: test ! -f .mail_failed

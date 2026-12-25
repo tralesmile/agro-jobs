@@ -21,18 +21,29 @@ FIELDS = [
     ('vet', r'veterin'),
     ('crops', r'agronom|zastit\w* (na )?(rasten|bilj)|fitosanit|fitofarm|pesticid|agrohem|djubriv|gjubriv|ratar|poledel'
               r'|vocar|ovost|povrt|gradinar|lozar|vinograd|plasten|staklenic|oranzer|rasad|sadnic|semenar|semensk'
-              r'|\bsemen[ae]?\b|hortikult|bastovan|cvecar|cvekj|cvekar|pcelar|navodnuv|navodnjav|irrigation|crop|agronomist|horticult'),
-    ('livestock', r'stocar|zivinar|zivotinj|dobitok|krav[aeiu]\b|muznih|svinj|\bfarm(a|e|i|u|er|ata|ama|ski|sko|ske|ska)?\b|ribarst|livestock'),
+              r'|\bsemen[ae]?\b|hortikult|bastovan|cvecar|cvekj|cvekar|kanabis|cannabis|\bkonoplj|tutun|duvan\w*\b|gljivar|pecurk|sampinjon|maslink|zelenilo|park\w* zelen|garden|pcelar|navodnuv|navodnjav|irrigation|crop|agronomist|horticult'),
+    ('livestock', r'stocar|zivinar|zivotinj|dobitok|krav[aeiu]\b|muznih|svinj|\bfarm(a|e|i|u|er|ata|ama|ski|sko|ske|ska)?\b|ribarst|ribnik|ovcar|govedar|kozar|pastir|cobanin|livestock'),
     ('food', r'prehran|prehramb|enolog|\bvinar|mlekar|mljekar|mlecn|klanic|mesna indust|haccp|bezbednost\w* na hran|bezbednost\w* hran|food (safety|tech)|konditor|bezalkoholn|silos'),
     ('forestry', r'sumar|forestry|forester'),
     ('machinery', r'traktorist|traktor|kombajn|zemjodelsk\w* mehaniz|poljoprivredn\w* mehaniz'),
-    ('general', r'\bberb|\bberac|\bbranje\b|malin[aeu]\b|kupin|jagod|jabuk|jabolk|cresn|visnj|visna|krompir|\bbilja\b|lozj|zemjodel|poljopriv|\bagrar|\bagro|agricultur|ruralen razvoj|ruraln|rural develop|ipard|farming'),
+    ('general', r'\bberb|\bberac|\bbranje\b|malin[aeu]\b|kupin|jagod|jabuk|jabolk|cresn|visnj|visna|krompir|\bbilja\b|lozj|zemjodel|poljopriv|\bagrar|\bagro|agricultur|vodostopan|melioraci|agroeko|bioplin|biogas|ruralen razvoj|ruraln|rural develop|ipard|farming'),
 ]
 _FIELDS = [(f, re.compile(p)) for f, p in FIELDS]
 _DEGREE = re.compile(r'inzenj?er|agronom|agronomist|veterinar\b|tehnolog\b|enolog|sovetnik|savetnik|strucen|strucni|sorabotnik|saradnik|menadz|manager'
                      r'|expert|ekspert|konsult|consult|profesor|docent|asistent|istrazuv|istraziv|rakovoditel|rukovodi|direktor|specijalist|specialist|adviser|advisor|officer|inspektor|diplomiran')
 _MANUAL = re.compile(r'rabotnik|rabotnicka|radnik|radnic|berac|branje|cuvar|traktorist|vozac|pomosnik|pomocni|bastovan|gradinar\b|muzar|sezonsk|magacioner|cistac|prodavac|kasir')
 _SEEKING = re.compile(r'\b(baram|barame|se bara) rabota\b|\btraz(im|imo) posao|potreban posao|\bposao trazi')
+
+
+# Employers whose jobs are always worth a look, even when the ad never says "agriculture"
+_FIRMS = re.compile(r'tikves\b|vitaminka|agroplod|magroni|zito ?(luks|vardar|skopje|marketi|polog|bitola)|(bitolska|zdravje|ideal) ?(mlekara|sipka|radovo)|vinarija|winery|stobi vin|popova kula'
+                    r'|bovin\b|kamnik|dalvina|ezimit|skovin|vinojug|cekorov|agrija|\bagria|vori\b|fragaria|fruktana|konimeks|bonum|altra sad|vivaks|makprogres|dzumajlija|swisslion|sinceritas'
+                    r'|nedcann|nysk|ohrid organi|replek farm|veze ?sharri|veze ?sari|gold land|jaka tabak|sokotab|tutunski kombinat|alliance one|pivara|fersped agro|agrolozar|hemomak|agrounija|magan'
+                    r'|farmahem|syngenta|bayer crop|corteva|timac|\bkws\b|limagrain|zegin agro|zigot|sipka|sveti nikole agrar|crn bor|nacionalni sumi|vodostopanstvo')
+
+
+def farm_employer(s):
+    return bool(_FIRMS.search(latin(s)))
 
 
 def field_of(s):

@@ -27,7 +27,7 @@ sources:
     country: MK
     type: erabota
     urls: [https://e-rabota.av.gov.mk/OglasSearch.aspx]
-    terms: [агроном, земјодел, градинар, овошт, лозар, сточар, шумар, ветеринар, фармер, растител, тракторист, прехран, цвеќ, винарск, млекар]
+    terms: [живинар, пчелар, пастир, овчар, говедар, свињар, тутун, риб, зелен, семе, берач, мелиорац, биотехнолог, фитосанитар, месо, мелни, агроном, земјодел, градинар, овошт, лозар, сточар, шумар, ветеринар, фармер, растител, тракторист, прехран, цвеќ, винарск, млекар]
   - id: kariera
     name: Kariera.mk
     country: MK
@@ -41,6 +41,32 @@ sources:
       - https://kariera.mk/search?s=агро
       - https://kariera.mk/search?s=ветеринар
       - https://kariera.mk/search?s=прехранбен
+      - https://kariera.mk/search?s=тутун
+      - https://kariera.mk/search?s=овошт
+      - https://kariera.mk/search?s=лозар
+      - https://kariera.mk/search?s=винар
+      - https://kariera.mk/search?s=градинар
+      - https://kariera.mk/search?s=фарма
+      - https://kariera.mk/search?s=млек
+      - https://kariera.mk/search?s=семе
+      - https://kariera.mk/search?s=технолог
+      - https://kariera.mk/search?s=канабис
+      - https://kariera.mk/search?s=шумар
+      - https://kariera.mk/rabota-vo-bitola
+      - https://kariera.mk/rabota-vo-strumica
+      - https://kariera.mk/rabota-vo-prilep
+      - https://kariera.mk/rabota-vo-kavadarci
+      - https://kariera.mk/rabota-vo-negotino
+      - https://kariera.mk/rabota-vo-gevgelija
+      - https://kariera.mk/rabota-vo-shtip
+      - https://kariera.mk/rabota-vo-kochani
+      - https://kariera.mk/rabota-vo-veles
+      - https://kariera.mk/rabota-vo-kumanovo
+      - https://kariera.mk/rabota-vo-tetovo
+      - https://kariera.mk/rabota-vo-ohrid
+      - https://kariera.mk/rabota-vo-resen
+      - https://kariera.mk/rabota-vo-radovish
+      - https://kariera.mk/rabota-vo-skopje
   - id: vrabotuvanje
     name: Vrabotuvanje.com
     country: MK
@@ -66,8 +92,15 @@ sources:
     name: Vraboti.se
     country: MK
     type: links
-    link: 'vraboti\.se/(?!category|blog|tag)[^?#]*(oglas|job|rabota)[^?#]*/[^?#]+'
-    urls: [https://vraboti.se/]
+    render: true
+    link: 'vraboti\.se/announcements/view/[^?#]+'
+    urls:
+      - https://vraboti.se/announcements
+      - https://vraboti.se/announcements/?i=Земјоделство
+      - https://vraboti.se/announcements/?r=Македонија
+      - https://vraboti.se/oglasi/proizvodstvo
+      - https://vraboti.se/oglasi/inzenjerstvo
+      - https://vraboti.se/oglasi/prodazba-trgovija
   - id: pazar3
     name: Pazar3 agriculture jobs
     country: MK
@@ -77,6 +110,16 @@ sources:
     urls:
       - https://www.pazar3.mk/ads/jobs-business/work/agriculture
       - https://www.pazar3.mk/ads/jobs-business/work/q-agronom
+      - https://www.pazar3.mk/ads/jobs-business/work/q-агроном
+      - https://www.pazar3.mk/ads/jobs-business/work/q-farma
+      - https://www.pazar3.mk/ads/jobs-business/work/q-фарма
+      - https://www.pazar3.mk/ads/jobs-business/work/q-zemjodelstvo
+      - https://www.pazar3.mk/ads/jobs-business/work/q-oranzerija
+      - https://www.pazar3.mk/ads/jobs-business/work/q-beraci
+      - https://www.pazar3.mk/ads/jobs-business/work/q-traktorist
+      - https://www.pazar3.mk/ads/jobs-business/work/q-veterinar
+      - https://www.pazar3.mk/ads/jobs-business/work/q-gradinar
+      - https://www.pazar3.mk/ads/jobs-business/work/q-vinarija
   - id: aprz
     name: National Extension Agency (APRZ)
     country: MK
@@ -131,9 +174,11 @@ sources:
     country: MK
     type: links
     public_sector: true
-    must: 'оглас|oglas|vacanc'
-    link: 'fva\.gov\.mk/.+'
-    urls: [https://fva.gov.mk/en/advertisements]
+    all_agri: true
+    must: '^јавен оглас|огласи? за вработување|^оглас'
+    not: 'интерен|одлук|листа|резултат'
+    link: 'fva\.gov\.mk/index\.php/mk/\d{6}-.+'
+    urls: [https://fva.gov.mk/index.php/mk/oglasi]
   - id: eeas
     name: EU Delegation Skopje
     country: MK
@@ -148,6 +193,100 @@ sources:
     must: 'вработ|потребен|потребни|работа за'
     link: 'zemjodelie\.mk/20\d\d/\d\d/\d\d/'
     urls: [https://zemjodelie.mk/category/oglasi/]
+
+  - id: nff
+    name: National Farmers' Federation
+    country: MK
+    type: links
+    all_agri: true
+    dated: true
+    must: 'повик|оглас'
+    not: 'хотел|понуди|саем|ревизорск|резултат'
+    employer: Национална федерација на фармери
+    link: 'nff\.org\.mk/20\d\d/\d\d/\d\d/'
+    urls: [https://nff.org.mk/category/nff-oglasi/]
+  - id: sumi
+    name: National Forests
+    country: MK
+    type: links
+    all_agri: true
+    dated: true
+    public_sector: true
+    must: 'јавен оглас|оглас за'
+    not: 'одлук|интерен'
+    employer: ЈП Национални шуми
+    link: 'page=oglas&slug='
+    urls: ['https://www.mkdsumi.com.mk/?page=oglasi']
+  - id: moepp
+    name: Ministry of Environment
+    country: MK
+    type: links
+    all_agri: true
+    public_sector: true
+    link: '/objavi/javni-oglasi/[^/?#]+$'
+    urls: [https://www.moepp.gov.mk/mk-MK/objavi/javni-oglasi]
+  - id: faculty
+    name: Faculty of Agriculture, Skopje
+    country: MK
+    type: links
+    all_agri: true
+    must: 'оглас|вработ|пракс|практикант|конкурс за (избор|асист)|повик за (ангаж|експ)'
+    not: 'уписнин|демонстратор|издавашт|студенти'
+    link: '/soopshtenija/[^/?#]+$'
+    urls: [https://www.fznh.ukim.edu.mk/soopshtenija]
+  - id: ugd
+    name: Goce Delcev University, Stip
+    country: MK
+    type: links
+    link: 'ugd\.edu\.mk/soopstenija/konkursi/[^/?#]+'
+    urls: [https://www.ugd.edu.mk/c/soopstenija/konkursi/]
+  - id: vezesharri
+    name: Veze Sharri careers
+    country: MK
+    type: links
+    all_agri: true
+    employer: Veze Sharri Group
+    link: 'vezesharri\.com/careers/(?!student|intern)[a-z-]+$'
+    urls: [https://vezesharri.com/careers]
+  - id: civica
+    name: Civica Mobilitas (NGO jobs)
+    country: MK
+    type: links
+    link: 'civicamobilitas\.mk/oglasi/[^/?#]+'
+    urls: [https://civicamobilitas.mk/oglasi/]
+  - id: milieukontakt
+    name: Environment NGOs (feeds)
+    country: MK
+    type: rss
+    urls: [https://milieukontakt.mk/feed/, https://galicica.org.mk/category/oglasi/feed/]
+  - id: barajrabota
+    name: Baraj Rabota
+    country: MK
+    type: links
+    link: 'barajrabota\.mk/job/[^/?#]+'
+    urls: [https://barajrabota.mk/jobs]
+  - id: esi
+    name: ESI recruitment agency
+    country: MK
+    type: links
+    render: true
+    link: 'esi\.mk/mk/(ad|ads|oglas|job)[^/?#]*/[^?#]+'
+    urls: [https://www.esi.mk/mk/Ads]
+  - id: kumanovo
+    name: Kumanovo News classifieds
+    country: MK
+    type: links
+    link: 'oglasi\.kumanovonews\.mk/(oglas|ad|listing)[^/?#]*/[^?#]+'
+    urls: [https://oglasi.kumanovonews.mk/category/rabota]
+  - id: news
+    name: Local news
+    country: MK
+    type: news
+    max_age: 21
+    urls: [https://strumicadenes.mk/]
+    terms: [вработува, агроном, се бараат работници, оглас за вработување]
+    sites: [strumicadenes.mk, radiokocani.mk, bitolanews.mk, gevgelijanet.com, radovisnews.mk, gostivarpress.mk, ohrid24.mk, ohrid1.com, racin.mk, reporter.mk, zurnal.mk,
+            infomax.mk, puls24.mk, kurir.mk, pari.com.mk, kanal77.mk, a1on.mk, prilepnews.mk, kavadarci.info, bitola.info, 360stepeni.mk]
 
   # ---------------- Serbia ----------------
   - id: nsz
@@ -229,6 +368,10 @@ by_hand:
   - {name: Facebook posts, country: MK, url: 'https://www.facebook.com/search/posts/?q=потребен%20агроном'}
   - {name: Facebook groups, country: RS, url: 'https://www.facebook.com/search/groups/?q=posao%20poljoprivreda%20agronom'}
   - {name: Facebook posts, country: RS, url: 'https://www.facebook.com/search/posts/?q=potreban%20agronom'}
+  - {name: BUM.mk farmers' classifieds, country: MK, url: 'https://bum.mk/'}
+  - {name: Zemjodelie.mk Viber group, country: MK, url: 'https://zemjodelie.mk/2026/07/13/viber-grupa-zemjodelie-oglasi/'}
+  - {name: Agrotim, country: MK, url: 'https://agrotim.mk/'}
+  - {name: Jooble, country: MK, url: 'https://mk.jooble.org/'}
   - {name: Reklama5, country: MK, url: 'https://reklama5.mk/'}
   - {name: KupujemProdajem, country: RS, url: 'https://www.kupujemprodajem.com/poslovi/poljoprivreda/grupa/2546/2558/1'}
   - {name: Jooble, country: RS, url: 'https://rs.jooble.org/posao-agronom'}
