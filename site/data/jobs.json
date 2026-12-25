@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-25T19:43+00:00",
+ "updated": "2026-12-25T19:57+00:00",
  "mailed_on": "2026-12-25",
- "evening_on": "",
+ "evening_on": "2026-12-25",
  "jobs": [
   {
    "id": "5d1664e893cf",
@@ -72,7 +72,8 @@
    "last_seen": "2026-12-25",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "0b6dfd2d1ff4",
@@ -119,7 +120,8 @@
    "last_seen": "2026-12-25",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "0680aa3c34ec",
@@ -142,7 +144,8 @@
    "last_seen": "2026-12-25",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "dabc53ea989b",
@@ -165,7 +168,8 @@
    "last_seen": "2026-12-25",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "32956cf0afb1",
@@ -236,7 +240,8 @@
    "last_seen": "2026-12-25",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "d0abf22df909",
@@ -283,7 +288,8 @@
    "last_seen": "2026-12-25",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "298244c08743",
@@ -306,7 +312,8 @@
    "last_seen": "2026-12-25",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "06dd6c27f25c",
@@ -329,7 +336,8 @@
    "last_seen": "2026-12-25",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "3797698cc564",
@@ -352,7 +360,8 @@
    "last_seen": "2026-12-25",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "3fe5df31c0f3",
@@ -375,7 +384,8 @@
    "last_seen": "2026-12-25",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "eb755a265a2f",
@@ -398,7 +408,8 @@
    "last_seen": "2026-12-25",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "e532604af4c1",
@@ -613,7 +624,8 @@
    "last_seen": "2026-12-25",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "1a0d3235ab23",
@@ -780,7 +792,8 @@
    "last_seen": "2026-12-25",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "2b51109861f1",
@@ -875,7 +888,8 @@
    "last_seen": "2026-12-25",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "869f4fb70cc1",
@@ -1042,7 +1056,8 @@
    "last_seen": "2026-12-25",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "5d15ea0c455b",
@@ -1065,7 +1080,8 @@
    "last_seen": "2026-12-25",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "530ceb77de3c",
@@ -1088,7 +1104,8 @@
    "last_seen": "2026-12-25",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "a564ef2f8e5d",
@@ -1135,7 +1152,8 @@
    "last_seen": "2026-12-25",
    "misses": 0,
    "status": "open",
-   "closed_on": null
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "7ae7d0f82378",
@@ -1159,6 +1177,30 @@
    "misses": 0,
    "status": "open",
    "closed_on": null
+  },
+  {
+   "id": "b947830f4228",
+   "title": "Министерството за земјоделство вработува 76 лица – плати до 40.821 денари",
+   "employer": "Министерство за земјоделство, шумарство и водостопанство",
+   "city": "",
+   "country": "MK",
+   "url": "https://zurnal.mk/ministerstvoto-za-zem%d1%98odelstvo-vrabotuva-76-licza-plati-do-40-821-denari/",
+   "hint": "",
+   "source": "news",
+   "source_name": "Local news (zurnal.mk)",
+   "also_on": [],
+   "field": "crops",
+   "level": "degree",
+   "public": false,
+   "fit": 95,
+   "summary": "The Ministry of Agriculture, Forestry and Economy announced a public call to employ 76 persons for various positions including advisers and junior associates.",
+   "deadline": null,
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-25",
+   "misses": 0,
+   "status": "open",
+   "closed_on": null,
+   "mailed": true
   },
   {
    "id": "482a49a6e12f",
@@ -1628,11 +1670,11 @@
    "id": "mcms",
    "name": "MCMS (NGO)",
    "country": "MK",
-   "status": "empty",
-   "note": "no ads found today",
-   "seen": 0,
+   "status": "ok",
+   "note": "",
+   "seen": 3,
    "kept": 0,
-   "url": "https://mcms.mk/mk/vesti-i-javnost/oglasi.html"
+   "url": "https://mcms.mk/povici-i-oglasi/"
   },
   {
    "id": "javnaadm",
@@ -1658,11 +1700,11 @@
    "id": "eeas",
    "name": "EU Delegation Skopje",
    "country": "MK",
-   "status": "empty",
-   "note": "no ads found today",
-   "seen": 0,
+   "status": "ok",
+   "note": "",
+   "seen": 1,
    "kept": 0,
-   "url": "https://www.eeas.europa.eu/delegations/north-macedonia_mk"
+   "url": "https://www.eeas.europa.eu/eeas/vacancies_en"
   },
   {
    "id": "zemjodelie",
@@ -1681,7 +1723,7 @@
    "status": "ok",
    "note": "",
    "seen": 14,
-   "kept": 14,
+   "kept": 0,
    "url": "https://nff.org.mk/category/nff-oglasi/"
   },
   {
@@ -1691,7 +1733,7 @@
    "status": "ok",
    "note": "",
    "seen": 33,
-   "kept": 33,
+   "kept": 0,
    "url": "https://www.mkdsumi.com.mk/?page=oglasi"
   },
   {
@@ -1751,7 +1793,7 @@
    "status": "ok",
    "note": "",
    "seen": 13,
-   "kept": 5,
+   "kept": 2,
    "url": "https://milieukontakt.mk/feed/"
   },
   {
@@ -1763,16 +1805,6 @@
    "seen": 1,
    "kept": 1,
    "url": "https://barajrabota.mk/jobs"
-  },
-  {
-   "id": "esi",
-   "name": "ESI recruitment agency",
-   "country": "MK",
-   "status": "empty",
-   "note": "no ads found today",
-   "seen": 0,
-   "kept": 0,
-   "url": "https://www.esi.mk/mk/Ads"
   },
   {
    "id": "kumanovo",
@@ -1795,16 +1827,6 @@
    "url": "https://strumicadenes.mk/"
   },
   {
-   "id": "inbox",
-   "name": "Alerts in your inbox (LinkedIn, Facebook, Reklama5...)",
-   "country": "",
-   "status": "empty",
-   "note": "no alert e-mails in the last 3 days",
-   "seen": 0,
-   "kept": 0,
-   "url": ""
-  },
-  {
    "id": "nsz",
    "name": "National Employment Service (NSZ)",
    "country": "RS",
@@ -1820,7 +1842,7 @@
    "country": "RS",
    "status": "ok",
    "note": "",
-   "seen": 14,
+   "seen": 15,
    "kept": 7,
    "url": "https://nsz.gov.rs/sadrzaj/pdf-arhiva-poslova/4108"
   },
@@ -1883,6 +1905,16 @@
    "seen": 0,
    "kept": 0,
    "url": "https://karijera.agromarket.rs/"
+  },
+  {
+   "id": "inbox",
+   "name": "Alerts in your inbox (LinkedIn, Facebook, Reklama5...)",
+   "country": "",
+   "status": "empty",
+   "note": "no alert e-mails in the last 3 days",
+   "seen": 0,
+   "kept": 0,
+   "url": ""
   }
  ],
  "by_hand": [
@@ -1925,6 +1957,11 @@
    "name": "Zemjodelie.mk Viber group",
    "country": "MK",
    "url": "https://zemjodelie.mk/2026/07/13/viber-grupa-zemjodelie-oglasi/"
+  },
+  {
+   "name": "ESI recruitment agency",
+   "country": "MK",
+   "url": "https://www.esi.mk/mk/Ads"
   },
   {
    "name": "Agrotim",
@@ -2167,6 +2204,8 @@
   "7febdca15540": "2026-12-25",
   "e09a58f1d40e": "2026-12-25",
   "f124b52bf812": "2026-12-25",
-  "8d6702e8f973": "2026-12-25"
+  "8d6702e8f973": "2026-12-25",
+  "2434b63630e6": "2026-12-25",
+  "42ef3270176c": "2026-12-25"
  }
 }
