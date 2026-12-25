@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T19:57+00:00",
+ "updated": "2026-12-25T19:59+00:00",
  "mailed_on": "2026-12-25",
  "evening_on": "2026-12-25",
  "jobs": [
@@ -1179,30 +1179,6 @@
    "closed_on": null
   },
   {
-   "id": "b947830f4228",
-   "title": "Министерството за земјоделство вработува 76 лица – плати до 40.821 денари",
-   "employer": "Министерство за земјоделство, шумарство и водостопанство",
-   "city": "",
-   "country": "MK",
-   "url": "https://zurnal.mk/ministerstvoto-za-zem%d1%98odelstvo-vrabotuva-76-licza-plati-do-40-821-denari/",
-   "hint": "",
-   "source": "news",
-   "source_name": "Local news (zurnal.mk)",
-   "also_on": [],
-   "field": "crops",
-   "level": "degree",
-   "public": false,
-   "fit": 95,
-   "summary": "The Ministry of Agriculture, Forestry and Economy announced a public call to employ 76 persons for various positions including advisers and junior associates.",
-   "deadline": null,
-   "first_seen": "2026-12-25",
-   "last_seen": "2026-12-25",
-   "misses": 0,
-   "status": "closed",
-   "closed_on": "2026-12-25",
-   "mailed": true
-  },
-  {
    "id": "482a49a6e12f",
    "title": "Радник на одржавању објекта / Месар",
    "employer": "ЈКП 24. новембар Лепосавић / СЗР КЛАНИЦА СИМИЋ",
@@ -1553,9 +1529,53 @@
    "status": "closed",
    "closed_on": "2026-12-25",
    "mailed": true
+  },
+  {
+   "id": "b947830f4228",
+   "title": "Министерството за земјоделство вработува 76 лица – плати до 40.821 денари",
+   "employer": "Министерство за земјоделство, шумарство и водостопанство",
+   "city": "",
+   "country": "MK",
+   "url": "https://zurnal.mk/ministerstvoto-za-zem%d1%98odelstvo-vrabotuva-76-licza-plati-do-40-821-denari/",
+   "hint": "",
+   "source": "news",
+   "source_name": "Local news (zurnal.mk)",
+   "also_on": [],
+   "field": "crops",
+   "level": "degree",
+   "public": false,
+   "fit": 95,
+   "summary": "The Ministry of Agriculture, Forestry and Economy announced a public call to employ 76 persons for various positions including advisers and junior associates.",
+   "deadline": null,
+   "first_seen": "2026-12-25",
+   "last_seen": "2026-12-25",
+   "misses": 0,
+   "status": "closed",
+   "closed_on": "2026-12-25",
+   "mailed": true
   }
  ],
  "sources": [
+  {
+   "id": "vezesharri",
+   "name": "Veze Sharri careers",
+   "country": "MK",
+   "status": "ok",
+   "note": "",
+   "seen": 3,
+   "kept": 3,
+   "url": "https://vezesharri.com/careers"
+  },
+  {
+   "id": "inbox",
+   "name": "Alerts in your inbox (LinkedIn, Facebook, Reklama5...)",
+   "country": "",
+   "status": "empty",
+   "note": "no alert e-mails in the last 3 days",
+   "seen": 0,
+   "kept": 0,
+   "url": ""
+  },
   {
    "id": "erabota",
    "name": "Employment Agency (e-rabota)",
@@ -1767,16 +1787,6 @@
    "url": "https://www.ugd.edu.mk/c/soopstenija/konkursi/"
   },
   {
-   "id": "vezesharri",
-   "name": "Veze Sharri careers",
-   "country": "MK",
-   "status": "ok",
-   "note": "",
-   "seen": 3,
-   "kept": 3,
-   "url": "https://vezesharri.com/careers"
-  },
-  {
    "id": "civica",
    "name": "Civica Mobilitas (NGO jobs)",
    "country": "MK",
@@ -1905,16 +1915,6 @@
    "seen": 0,
    "kept": 0,
    "url": "https://karijera.agromarket.rs/"
-  },
-  {
-   "id": "inbox",
-   "name": "Alerts in your inbox (LinkedIn, Facebook, Reklama5...)",
-   "country": "",
-   "status": "empty",
-   "note": "no alert e-mails in the last 3 days",
-   "seen": 0,
-   "kept": 0,
-   "url": ""
   }
  ],
  "by_hand": [
