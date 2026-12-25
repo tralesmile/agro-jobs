@@ -17,12 +17,13 @@ def one(u):
     if 'One moment, please' in h[:3000]: return u,'XX','anti-bot page',[]
     if h.lstrip()[:200].lower().startswith('<?xml') or '<rss' in h[:600]:
         its=BeautifulSoup(h,'xml').find_all(['item','entry'])
-        return u,'FEED',len(its),[(T.clean((i.find('pubDate') or i.find('title')).get_text(),16),T.clean(i.find('title').get_text(),80)) for i in its[:4]]
+        return u,'FEED',len(its),[(T.clean((i.find('pubDate') or i.find('title')).get_text(),16),T.clean(i.find('title').get_text(),80)) for i in its[:10]]
     s=BeautifulSoup(h,'lxml'); out={}
+    if 'agricultural-specialist' in u: return u,'OK',T.clean(s.get_text(' '),3500),[]
     for a in s.find_all('a',href=True):
         l=urljoin(u,a['href']); t=T.clean(a.get_text(' '),70)
-        if l.startswith('http') and JOB.search(T.latin(t+' '+unquote(urlsplit(l).path))): out.setdefault(l,t)
-    return u,'OK',f'{len(out)} joblinks, {len(s.find_all("a"))} links, "{T.clean(s.title.get_text() if s.title else "",50)}"',list(out.items())[:int(os.getenv('N','14'))]
+        if l.startswith('http') and t: out.setdefault(l,t)
+    return u,'OK',f'{len(out)} joblinks, {len(s.find_all("a"))} links, "{T.clean(s.title.get_text() if s.title else "",50)}"',list(out.items())[:int(os.getenv('N','95'))]
 urls=[l.split()[0] for l in open('probe/urls.txt') if l.strip() and l[0]!='#']
 with cf.ThreadPoolExecutor(16) as ex:
     for u,s,i,l in ex.map(one,urls):
