@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-26T06:53+00:00",
+ "updated": "2026-12-26T17:07+00:00",
  "mailed_on": "2026-12-26",
- "evening_on": "2026-12-25",
+ "evening_on": "2026-12-26",
  "jobs": [
   {
    "id": "67d41991cb82",
@@ -580,30 +580,6 @@
    "mailed": true
   },
   {
-   "id": "51070de036d7",
-   "title": "Земјоделски работник",
-   "employer": "Друштво за производство на јаболка и поледелство БОРЕЦ ДООЕЛ извоз-увоз с.Прељубиште-Јегуновце",
-   "city": "Прељубиште",
-   "country": "MK",
-   "url": "https://e-rabota.av.gov.mk/OglasSearch.aspx",
-   "hint": "Search for \"Земјоделски работник\" in the occupation box",
-   "source": "erabota",
-   "source_name": "Employment Agency (e-rabota)",
-   "also_on": [],
-   "field": "crops",
-   "level": "manual",
-   "public": false,
-   "fit": 20,
-   "summary": "Agricultural worker needed for apple production and field crops in Preljubishte-Jegunovce.",
-   "deadline": "2027-01-24",
-   "first_seen": "2026-12-22",
-   "last_seen": "2026-12-26",
-   "misses": 0,
-   "status": "open",
-   "closed_on": null,
-   "mailed": true
-  },
-  {
    "id": "930946abdc09",
    "title": "Земјоделски работник",
    "employer": "Друштво за производство, трговија и услуги АГРО-КАВКОМЕРЦ ДООЕЛ увоз извоз Кавадарци",
@@ -788,6 +764,30 @@
    "fit": 40,
    "summary": "Agricultural tractor driver wanted by Vittoria Fruit DOO.",
    "deadline": "2027-02-20",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-26",
+   "misses": 0,
+   "status": "open",
+   "closed_on": null,
+   "mailed": true
+  },
+  {
+   "id": "51070de036d7",
+   "title": "Земјоделски работник",
+   "employer": "Друштво за производство на јаболка и поледелство БОРЕЦ ДООЕЛ извоз-увоз с.Прељубиште-Јегуновце",
+   "city": "Прељубиште",
+   "country": "MK",
+   "url": "https://e-rabota.av.gov.mk/OglasSearch.aspx",
+   "hint": "Search for \"Земјоделски работник\" in the occupation box",
+   "source": "erabota",
+   "source_name": "Employment Agency (e-rabota)",
+   "also_on": [],
+   "field": "crops",
+   "level": "manual",
+   "public": false,
+   "fit": 20,
+   "summary": "Agricultural worker needed for apple production and field crops in Preljubishte-Jegunovce.",
+   "deadline": "2027-02-23",
    "first_seen": "2026-12-22",
    "last_seen": "2026-12-26",
    "misses": 0,
@@ -1596,7 +1596,7 @@
    "country": "MK",
    "status": "ok",
    "note": "",
-   "seen": 236,
+   "seen": 239,
    "kept": 11,
    "url": "https://kariera.mk/"
   },
@@ -1624,8 +1624,8 @@
    "id": "najdirabota",
    "name": "NajdiRabota",
    "country": "MK",
-   "status": "error",
-   "note": "HTTPSConnectionPool(host='www.najdirabota.com.mk', port=443): Read timed out. (read timeout=40)",
+   "status": "refused",
+   "note": "the site shows a robot check",
    "seen": 0,
    "kept": 0,
    "url": "https://www.najdirabota.com.mk/"
@@ -1644,10 +1644,10 @@
    "id": "pazar3",
    "name": "Pazar3 agriculture jobs",
    "country": "MK",
-   "status": "ok",
-   "note": "",
-   "seen": 142,
-   "kept": 80,
+   "status": "refused",
+   "note": "the site refuses automated visits (HTTP 403)",
+   "seen": 0,
+   "kept": 0,
    "url": "https://www.pazar3.mk/ads/jobs-business/work/agriculture"
   },
   {
@@ -1684,10 +1684,10 @@
    "id": "vrskazarabota",
    "name": "Vrska za rabota",
    "country": "MK",
-   "status": "ok",
-   "note": "",
-   "seen": 8,
-   "kept": 1,
+   "status": "refused",
+   "note": "the site shows a robot check",
+   "seen": 0,
+   "kept": 0,
    "url": "https://vrskazarabota.mk/oglasi"
   },
   {
@@ -1704,10 +1704,10 @@
    "id": "javnaadm",
    "name": "Javna Administracija",
    "country": "MK",
-   "status": "ok",
-   "note": "",
-   "seen": 34,
-   "kept": 4,
+   "status": "error",
+   "note": "site unreachable (ConnectTimeout)",
+   "seen": 0,
+   "kept": 0,
    "url": "https://javnaadministracija.mk/category/oglasi-za-vrabotuvane/"
   },
   {
@@ -1734,9 +1734,9 @@
    "id": "zemjodelie",
    "name": "Zemjodelie.mk",
    "country": "MK",
-   "status": "ok",
-   "note": "",
-   "seen": 1,
+   "status": "refused",
+   "note": "the site shows a robot check",
+   "seen": 0,
    "kept": 0,
    "url": "https://zemjodelie.mk/category/oglasi/"
   },
@@ -1764,10 +1764,10 @@
    "id": "moepp",
    "name": "Ministry of Environment",
    "country": "MK",
-   "status": "ok",
-   "note": "",
-   "seen": 4,
-   "kept": 4,
+   "status": "empty",
+   "note": "no ads found today",
+   "seen": 0,
+   "kept": 0,
    "url": "https://www.moepp.gov.mk/mk-MK/objavi/javni-oglasi"
   },
   {
@@ -1846,8 +1846,8 @@
    "country": "MK",
    "status": "ok",
    "note": "",
-   "seen": 30,
-   "kept": 9,
+   "seen": 28,
+   "kept": 10,
    "url": "https://strumicadenes.mk/"
   },
   {
@@ -1886,7 +1886,7 @@
    "country": "RS",
    "status": "ok",
    "note": "",
-   "seen": 59,
+   "seen": 60,
    "kept": 0,
    "url": "https://www.poslovi.rs/category/poljoprivreda-i-sumarstvo"
   },
@@ -2230,6 +2230,7 @@
   "f124b52bf812": "2026-12-25",
   "8d6702e8f973": "2026-12-25",
   "2434b63630e6": "2026-12-25",
-  "42ef3270176c": "2026-12-25"
+  "42ef3270176c": "2026-12-25",
+  "75cb26a1b587": "2026-12-26"
  }
 }
