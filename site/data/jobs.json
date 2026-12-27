@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-27T06:48+00:00",
+ "updated": "2026-12-27T17:40+00:00",
  "mailed_on": "2026-12-27",
- "evening_on": "2026-12-26",
+ "evening_on": "2026-12-27",
  "jobs": [
   {
    "id": "9386d2d3e6f7",
@@ -262,7 +262,7 @@
    "deadline": "2026-12-31",
    "first_seen": "2026-12-24",
    "last_seen": "2026-12-26",
-   "misses": 1,
+   "misses": 2,
    "status": "open",
    "closed_on": null,
    "mailed": true
@@ -1784,10 +1784,10 @@
    "id": "ugd",
    "name": "Goce Delcev University, Stip",
    "country": "MK",
-   "status": "ok",
-   "note": "",
-   "seen": 8,
-   "kept": 2,
+   "status": "error",
+   "note": "site unreachable (ConnectTimeout)",
+   "seen": 0,
+   "kept": 0,
    "url": "https://www.ugd.edu.mk/c/soopstenija/konkursi/"
   },
   {
@@ -2234,6 +2234,8 @@
   "75cb26a1b587": "2026-12-26",
   "a066b602ecd4": "2026-12-27",
   "b8bd26105efa": "2026-12-27",
-  "5250d502fcde": "2026-12-27"
+  "5250d502fcde": "2026-12-27",
+  "2b79b4dffc75": "2026-12-27",
+  "b014688df315": "2026-12-27"
  }
 }
