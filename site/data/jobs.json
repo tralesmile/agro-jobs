@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-29T07:53+00:00",
+ "updated": "2026-12-29T16:12+00:00",
  "mailed_on": "2026-12-29",
- "evening_on": "2026-12-28",
+ "evening_on": "2026-12-29",
  "jobs": [
   {
    "id": "85b2f84a0bd5",
@@ -124,6 +124,30 @@
    "mailed": true
   },
   {
+   "id": "606686db8a5b",
+   "title": "Земјоделски инженер",
+   "employer": "Друштво за производство и трговија на големо и мало МИЛ-КОМЕРЦ ДООЕЛ извоз-увоз Скопје",
+   "city": "Скопје - Гази Баба",
+   "country": "MK",
+   "url": "https://e-rabota.av.gov.mk/OglasSearch.aspx",
+   "hint": "Search for \"Земјоделски инженер\" in the occupation box",
+   "source": "erabota",
+   "source_name": "Employment Agency (e-rabota)",
+   "also_on": [],
+   "field": "crops",
+   "level": "degree",
+   "public": false,
+   "fit": 85,
+   "summary": "Agricultural engineer position offered in Skopje.",
+   "deadline": "2026-12-31",
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "misses": 0,
+   "status": "open",
+   "closed_on": null,
+   "mailed": true
+  },
+  {
    "id": "83bd812208f3",
    "title": "Агроном",
    "employer": "Плант-микс ДООЕЛ увоз-извоз",
@@ -166,7 +190,7 @@
    "deadline": "2027-01-05",
    "first_seen": "2026-12-22",
    "last_seen": "2026-12-28",
-   "misses": 1,
+   "misses": 2,
    "status": "open",
    "closed_on": null,
    "mailed": true
@@ -292,6 +316,54 @@
    "mailed": true
   },
   {
+   "id": "2fc5ccdcb8c8",
+   "title": "Оператор за наводнување и нутриенти",
+   "employer": "ПЈУРЕЛИ ПЛАНТ ДООЕЛ",
+   "city": "Скопје",
+   "country": "MK",
+   "url": "https://www.vrabotuvanje.com.mk/rabota/3aeb4ec5-035f-11f2-b33d-022a7f4ce407/operator-za-navodnuvanje-i-nutrienti",
+   "hint": "",
+   "source": "vrabotuvanje",
+   "source_name": "Vrabotuvanje.com",
+   "also_on": [],
+   "field": "crops",
+   "level": "technical",
+   "public": false,
+   "fit": 60,
+   "summary": "Irrigation and nutrients operator needed in Skopje.",
+   "deadline": "2027-01-12",
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "misses": 0,
+   "status": "open",
+   "closed_on": null,
+   "mailed": true
+  },
+  {
+   "id": "404ac58e43e2",
+   "title": "Техничари за одгледување",
+   "employer": "ПЈУРЕЛИ ПЛАНТ ДООЕЛ",
+   "city": "Скопје",
+   "country": "MK",
+   "url": "https://www.vrabotuvanje.com.mk/rabota/3409f8a0-035f-11f2-b33d-022a7f4ce407/tehnicari-za-odgleduvanje",
+   "hint": "",
+   "source": "vrabotuvanje",
+   "source_name": "Vrabotuvanje.com",
+   "also_on": [],
+   "field": "crops",
+   "level": "technical",
+   "public": false,
+   "fit": 60,
+   "summary": "Growing technicians needed in Skopje.",
+   "deadline": "2027-01-12",
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "misses": 0,
+   "status": "open",
+   "closed_on": null,
+   "mailed": true
+  },
+  {
    "id": "b5edab3dc7d4",
    "title": "Администатор во оддел за овошје, зеленчук, цвеќиња и растенија",
    "employer": "ЛС",
@@ -334,7 +406,7 @@
    "deadline": "2027-01-15",
    "first_seen": "2026-12-25",
    "last_seen": "2026-12-28",
-   "misses": 1,
+   "misses": 2,
    "status": "open",
    "closed_on": null,
    "mailed": true
@@ -1730,8 +1802,8 @@
    "country": "MK",
    "status": "ok",
    "note": "",
-   "seen": 32,
-   "kept": 22,
+   "seen": 34,
+   "kept": 23,
    "url": "https://e-rabota.av.gov.mk/OglasSearch.aspx"
   },
   {
@@ -1740,7 +1812,7 @@
    "country": "MK",
    "status": "ok",
    "note": "",
-   "seen": 259,
+   "seen": 275,
    "kept": 10,
    "url": "https://kariera.mk/"
   },
@@ -1750,8 +1822,8 @@
    "country": "MK",
    "status": "ok",
    "note": "",
-   "seen": 120,
-   "kept": 1,
+   "seen": 105,
+   "kept": 3,
    "url": "https://www.vrabotuvanje.com.mk/rabotni-mesta"
   },
   {
@@ -1770,8 +1842,8 @@
    "country": "MK",
    "status": "ok",
    "note": "",
-   "seen": 3,
-   "kept": 0,
+   "seen": 43,
+   "kept": 2,
    "url": "https://www.najdirabota.com.mk/"
   },
   {
@@ -1780,7 +1852,7 @@
    "country": "MK",
    "status": "ok",
    "note": "",
-   "seen": 112,
+   "seen": 116,
    "kept": 1,
    "url": "https://vraboti.se/announcements"
   },
@@ -1820,7 +1892,7 @@
    "country": "MK",
    "status": "ok",
    "note": "",
-   "seen": 30,
+   "seen": 32,
    "kept": 1,
    "url": "https://apliciraj.mk/oglasi/kategorija/zemjodelstvo-sumarstvo-i-hortikultura/"
   },
@@ -1880,8 +1952,8 @@
    "country": "MK",
    "status": "ok",
    "note": "",
-   "seen": 1,
-   "kept": 0,
+   "seen": 2,
+   "kept": 1,
    "url": "https://zemjodelie.mk/category/oglasi/"
   },
   {
@@ -1918,10 +1990,10 @@
    "id": "faculty",
    "name": "Faculty of Agriculture, Skopje",
    "country": "MK",
-   "status": "ok",
-   "note": "",
-   "seen": 1,
-   "kept": 1,
+   "status": "empty",
+   "note": "no ads found today",
+   "seen": 0,
+   "kept": 0,
    "url": "https://www.fznh.ukim.edu.mk/soopshtenija"
   },
   {
@@ -1990,8 +2062,8 @@
    "country": "MK",
    "status": "ok",
    "note": "",
-   "seen": 31,
-   "kept": 10,
+   "seen": 29,
+   "kept": 9,
    "url": "https://strumicadenes.mk/"
   },
   {
@@ -2030,7 +2102,7 @@
    "country": "RS",
    "status": "ok",
    "note": "",
-   "seen": 4,
+   "seen": 51,
    "kept": 0,
    "url": "https://www.poslovi.rs/category/poljoprivreda-i-sumarstvo"
   },
@@ -2385,6 +2457,9 @@
   "ece0f5c5521c": "2026-12-28",
   "57c680346b90": "2026-12-28",
   "b4e9d8e9d2a6": "2026-12-28",
-  "dcdd9f5ba87a": "2026-12-29"
+  "dcdd9f5ba87a": "2026-12-29",
+  "98ee0235b5dc": "2026-12-29",
+  "d479c9365d7d": "2026-12-29",
+  "aa0fc281f268": "2026-12-29"
  }
 }
