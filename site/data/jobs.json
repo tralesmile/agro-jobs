@@ -1,7 +1,7 @@
 {
- "updated": "2027-01-01T07:50+00:00",
+ "updated": "2027-01-01T16:17+00:00",
  "mailed_on": "2027-01-01",
- "evening_on": "2026-12-31",
+ "evening_on": "2027-01-01",
  "jobs": [
   {
    "id": "83bd812208f3",
@@ -1980,8 +1980,8 @@
    "id": "pazar3",
    "name": "Pazar3 agriculture jobs",
    "country": "MK",
-   "status": "empty",
-   "note": "no ads found today",
+   "status": "refused",
+   "note": "robots.txt is unavailable",
    "seen": 0,
    "kept": 0,
    "url": "https://www.pazar3.mk/ads/jobs-business/work/agriculture"
@@ -2222,7 +2222,7 @@
    "country": "RS",
    "status": "ok",
    "note": "",
-   "seen": 49,
+   "seen": 54,
    "kept": 0,
    "url": "https://www.poslovi.rs/category/poljoprivreda-i-sumarstvo"
   },
