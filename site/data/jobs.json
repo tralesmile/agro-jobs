@@ -1,7 +1,7 @@
 {
- "updated": "2027-01-02T07:21+00:00",
+ "updated": "2027-01-02T17:40+00:00",
  "mailed_on": "2027-01-02",
- "evening_on": "2027-01-01",
+ "evening_on": "2027-01-02",
  "jobs": [
   {
    "id": "0eb6cb6dedc9",
@@ -214,7 +214,7 @@
    "deadline": "2027-01-15",
    "first_seen": "2026-12-25",
    "last_seen": "2027-01-01",
-   "misses": 1,
+   "misses": 2,
    "status": "open",
    "closed_on": null,
    "mailed": true
@@ -1942,7 +1942,7 @@
    "country": "MK",
    "status": "ok",
    "note": "",
-   "seen": 92,
+   "seen": 91,
    "kept": 2,
    "url": "https://www.vrabotuvanje.com.mk/rabotni-mesta"
   },
@@ -2182,8 +2182,8 @@
    "country": "MK",
    "status": "ok",
    "note": "",
-   "seen": 31,
-   "kept": 13,
+   "seen": 29,
+   "kept": 12,
    "url": "https://strumicadenes.mk/"
   },
   {
